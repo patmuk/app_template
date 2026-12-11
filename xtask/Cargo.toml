@@ -1,0 +1,16 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+app_wiring = { path = "../app_wiring" }
+# `cargo xtask i18n`: the translation files read, a platform's written.
+amboss_i18n_catalog.workspace = true
+# `cargo xtask schema`: the app's FlatBuffers schema and its Dart typed layer.
+amboss_codegen.workspace = true
+# `cargo xtask draft-migration`: the drafted file's date.
+time = "^0.3.45"

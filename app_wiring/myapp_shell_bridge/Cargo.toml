@@ -1,0 +1,41 @@
+# The shells' bridge: Amboss's native byte transport (amboss_shell_ffi) over
+# app_wiring's runtime – one library every shell links, whatever its
+# language. An event emitted, a view pulled, a query asked, all as
+# FlatBuffers bytes the shell's typed layer writes and reads; the stale
+# views' kinds and the unhandled errors as callbacks. Its C ABI is
+# Amboss's `amboss_shell.h`.
+[package]
+name = "myapp_shell_bridge"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+# One crate, every shell's library: `staticlib` for Apple's xcframework
+# (Swift), `cdylib` for Android's jniLibs (Kotlin) and for the libraries
+# Flutter's native-assets hook bundles (native_toolchain_rust wants both
+# kinds named), `lib` for the tests.
+crate-type = ["lib", "staticlib", "cdylib"]
+name = "myapp_shell_bridge"
+
+# >>> shell:kotlin
+[features]
+# The JNI entries Kotlin's `ch.smithery.amboss.shell.NativeShell` calls,
+# beside the C ABI every build exports (Swift, and Dart through dart:ffi):
+# on in the Kotlin shell's Android build only.
+android = ["amboss_shell_ffi/android"]
+# <<< shell:kotlin
+
+[dependencies]
+# The capabilities the shell wires in, with the device's implementations.
+amboss_capabilities = { workspace = true, features = ["clock", "persistence", "impl"] }
+# The transport: `BytesRuntime`, implemented here, and `export_shell!`.
+amboss_shell_ffi.workspace = true
+app_wiring = { path = ".." }
+log.workspace = true
+
+[dev-dependencies]
+# The tests write a shell's command as Dart's writer does, at the schema's
+# slots: the version of flatc's (25.9.23), as Amboss's.
+flatbuffers = "=25.9.23"

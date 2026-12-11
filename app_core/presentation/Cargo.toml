@@ -1,0 +1,21 @@
+# What every shell takes from the core to present the app: the app's
+# constants (`#[amboss::shell_start]`) and the pure functions a shell calls
+# synchronously while the user acts (`#[amboss::shell_fn]`). A model-free
+# sub-crate of the core: values in, values out.
+[package]
+name = "presentation"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+# The marks: `#[amboss::shell_start]`, `#[amboss::shell_fn]`.
+amboss.workspace = true
+# `OpenFailure`, why an open failed: what the start-failed rule takes.
+amboss_core.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true

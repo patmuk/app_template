@@ -1,0 +1,31 @@
+[package]
+name = "app_core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["lib"]
+
+[dependencies]
+amboss.workspace = true
+# The generated API implements amboss_core and names Amboss's contracts:
+# their types only, never `impl`.
+amboss_core.workspace = true
+amboss_capabilities = { workspace = true, features = ["clock", "persistence"] }
+# The sub-crate of what the shells take to present the app: its constants,
+# the shell functions.
+presentation = { path = "presentation" }
+thiserror.workspace = true
+log.workspace = true
+serde.workspace = true
+bincode.workspace = true
+parking_lot.workspace = true
+# The persistence generator emits `sql_save` / `sql_load` methods on the
+# models that take a `rusqlite::Transaction`. The `bundled` feature arrives
+# by workspace-wide unification with Amboss's persistence (`impl`).
+rusqlite.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true

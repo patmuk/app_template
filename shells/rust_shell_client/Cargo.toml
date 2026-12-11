@@ -1,0 +1,33 @@
+# The Rust shells' hold on the core – the CLI's and the integration tests':
+# events emitted, views pulled and queries asked as FlatBuffers bytes, read
+# and written by the schema's Rust typed layer, which the build writes from
+# the core's source and the translation files. Like every shell it reaches
+# the core through `app_wiring` alone.
+[package]
+name = "rust_shell_client"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# The tests' calls (`Client::stamp`, `Client::process`): a scenario that
+# places two events' processing by hand. Only the integration harness
+# enables it; the CLI's build has neither.
+test_support = ["app_wiring/test_support"]
+
+[dependencies]
+app_wiring = { path = "../../app_wiring" }
+
+[dev-dependencies]
+# The tests' calls of the runtime, for this crate's own tests.
+app_wiring = { path = "../../app_wiring", features = ["test_support"] }
+
+[build-dependencies]
+# The app's codegen step: the Rust typed layer of what crosses, read from
+# the core crate's source as `generate_core_api` reads it.
+amboss_codegen.workspace = true
+# The translation files read: the phrases' part of the schema, and the
+# layer's `TextPhrase` worded by the app's tables.
+amboss_i18n_catalog.workspace = true

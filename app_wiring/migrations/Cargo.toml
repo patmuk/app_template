@@ -1,0 +1,13 @@
+[package]
+name = "migrations"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# The migrations run against a connection (`apply_migrations`).
+rusqlite.workspace = true
+# `embed_migrations!` reads the SQL files under `sql_migrations/` at compile
+# time and bakes them into the binary.
+refinery.workspace = true

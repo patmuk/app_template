@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+// The app's minimum iOS: the one every Apple shell and the Rust build read.
+#include "../../../MinimumOS.xcconfig"

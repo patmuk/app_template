@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    # Generated (`just flutter-gen`): the texts, the schema's typed layer
+    # and flatc's readers.
+    - lib/i18n_generated/**
+    - lib/schema/**

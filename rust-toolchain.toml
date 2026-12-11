@@ -1,0 +1,24 @@
+[toolchain]
+channel = "1.98.0"
+# llvm-tools is not optional on Apple hosts: since 1.98.0 the rustc component
+# ships lib/rustlib/<host>/bin/rust-objcopy dynamically linked against
+# @rpath/libLLVM.dylib, which it resolves through @loader_path/../lib — a
+# directory only llvm-tools populates. rustc strips debuginfo with that tool on
+# Apple release builds, so without the component every release build warns
+# "stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)" and
+# ships unstripped binaries. Plain rustup toolchains have the same gap.
+components = ["rust-src", "llvm-tools", "rust-analyzer"]
+targets = [
+  "aarch64-apple-darwin",
+  "aarch64-apple-ios", # shell:swift_ui,flutter
+  "aarch64-apple-ios-sim", # shell:swift_ui,flutter
+  "aarch64-apple-ios-macabi", # shell:swift_ui
+  "aarch64-linux-android", # shell:kotlin,flutter
+  "wasm32-unknown-unknown",
+  # emulators
+  "x86_64-apple-ios", # shell:swift_ui,flutter
+  "i686-linux-android", # shell:kotlin,flutter
+  "x86_64-linux-android", # shell:kotlin,flutter
+  "armv7-linux-androideabi", # shell:kotlin,flutter
+]
+profile = "default"

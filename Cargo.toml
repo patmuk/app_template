@@ -1,0 +1,74 @@
+[workspace]
+members = [
+    "app_core",
+    "app_core/presentation",
+    "app_wiring",
+    "app_wiring/migrations",
+    "app_wiring/i18n",
+    "app_wiring/myapp_shell_bridge",
+    "shells/rust_shell_client",
+    "shells/shell_cli",
+    "tests/shell_integration_tests",
+    "xtask",
+]
+resolver = "3"
+
+[workspace.package]
+authors = ["MyApp authors"]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+# The id the app is published under (Apple's bundle identifier, Android's
+# application id), locked by the stores at the first release. Amboss names
+# the app's stored data and its key-derivation labels after it.
+[workspace.metadata.amboss]
+app_id = "app.myapp"
+
+[workspace.dependencies]
+# The generator, the traits it implements, the runtime and the
+# capabilities of the Amboss repository: by `git` from GitHub, at the commit
+# Cargo.lock names (`cargo update -p amboss_core` takes a newer one), or by
+# `path` from a checkout, to build against an Amboss change at once. The
+# lines not in use are commented out.
+amboss = { package = "amboss_generator", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_core = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_runtime = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_capabilities = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_i18n = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_i18n_catalog = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+# The shells' byte transport: the C ABI Swift and Dart call, the JNI entries
+# Kotlin calls (app_wiring/myapp_shell_bridge).
+amboss_shell_ffi = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+# The app's codegen step (`cargo xtask schema`): what crosses to the shells,
+# read from the core crate as `generate_core_api` reads it.
+amboss_codegen = { package = "generate_core_api_macro", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+# amboss = { package = "amboss_generator", path = "../amboss/generator" }
+# amboss_core = { path = "../amboss/core" }
+# amboss_runtime = { path = "../amboss/runtime" }
+# amboss_capabilities = { path = "../amboss/capabilities" }
+# amboss_i18n = { path = "../amboss/i18n" }
+# amboss_i18n_catalog = { path = "../amboss/i18n/catalog" }
+# amboss_shell_ffi = { path = "../amboss/runtime/shell_ffi" }
+# amboss_codegen = { package = "generate_core_api_macro", path = "../amboss/generator/generate_core_api_macro" }
+thiserror = "^2.0.18"
+log = "^0.4.29"
+simple_logger = "^5.1.0"
+pretty_assertions = "^1.4.1"
+serde = { version = "^1.0.228", features = ["derive", "rc"] }
+bincode = { version = "^2.0.1", features = ["serde"] }
+parking_lot = "^0.12.5"
+# Embedded SQLite. The `bundled` feature is added by Amboss's persistence
+# (`amboss_capabilities` with `persistence` and `impl`, the only crate that
+# links the C library); every other consumer just references the type
+# surface.
+rusqlite = "^0.31"
+# The app's SQL migrations, embedded and run by the runtime at the start
+# (app_wiring/migrations).
+refinery = { version = "^0.8", features = ["rusqlite"] }
+
+# The generator's macros scan and parse the domain's crate at every build
+# of app_core; built optimized they run about four times faster.
+# Compile-time code only (proc macros, build scripts, their crates).
+[profile.dev.build-override]
+opt-level = 3

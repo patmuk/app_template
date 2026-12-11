@@ -1,0 +1,19 @@
+[package]
+name = "shell_integration_tests"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# The outside as the tests play it: Amboss's mocks and stores.
+amboss_capabilities = { workspace = true, features = ["clock", "persistence", "impl"] }
+app_wiring = { path = "../../app_wiring" }
+parking_lot.workspace = true
+# The hold on the core every Rust shell has: commands, views and queries as
+# bytes, through the schema's typed layer; with the tests' calls, for a
+# scenario that places two events' processing by hand.
+rust_shell_client = { path = "../../shells/rust_shell_client", features = ["test_support"] }
+
+[dev-dependencies]
+pretty_assertions.workspace = true

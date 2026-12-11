@@ -1,0 +1,21 @@
+[package]
+name = "i18n"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# The values the domain tells, which this crate maps to their phrases.
+app_core = { path = "../../app_core" }
+# What the generated `Phrase` tables are made of: `Language`, `text`.
+amboss_i18n.workspace = true
+
+[dev-dependencies]
+# The sample's refused title: its `ArgumentRefusal`, made as the core's
+# reader makes it.
+amboss_core.workspace = true
+
+[build-dependencies]
+# `locales/*.ftl` read, checked against English and turned into `Phrase`.
+amboss_i18n_catalog.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "shell_cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# The outside of a REPL: a store in memory, the system's clock.
+amboss_capabilities = { workspace = true, features = ["clock", "persistence", "impl"] }
+app_wiring = { path = "../../app_wiring" }
+# Its hold on the core: commands, views and queries as bytes, through the
+# schema's typed layer.
+rust_shell_client = { path = "../rust_shell_client" }
+time = "^0.3.45"

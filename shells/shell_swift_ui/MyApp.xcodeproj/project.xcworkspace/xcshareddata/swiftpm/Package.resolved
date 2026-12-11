@@ -1,0 +1,15 @@
+{
+  "originHash" : "9452a8ad2847836ad61509b608e31616c75f1edabb6bc487312cd67b93e1d74e",
+  "pins" : [
+    {
+      "identity" : "flatbuffers",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google/flatbuffers",
+      "state" : {
+        "revision" : "187240970746d00bbd26b0f5873ed54d2477f9f3",
+        "version" : "25.9.23"
+      }
+    }
+  ],
+  "version" : 3
+}

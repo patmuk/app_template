@@ -1,0 +1,11 @@
+# The app's texts: `cargo xtask i18n --flutter` (`just flutter-gen`) writes
+# an .arb file per language from app_wiring/i18n/locales; gen-l10n writes
+# AppLocalizations beside them. Both are generated and ignored.
+arb-dir: lib/i18n_generated/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# A literal brace in a text is quoted (ICU), as the .arb writer writes it.
+use-escaping: true
+# A screen always lies under the app, which has the texts: none to unwrap.
+nullable-getter: false

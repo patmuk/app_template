@@ -1,0 +1,35 @@
+name: myapp
+description: "MyApp's Flutter shell"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # The reader and writer under the schema's Dart typed layer (`cargo xtask
+  # schema`, `flatc --dart`): the version of flatc's, as Amboss's.
+  flat_buffers: 25.9.23
+  # The native memory the C calls' inputs are copied into (`malloc`).
+  ffi: ^2.2.0
+  # The build hook (`hook/build.dart`): it builds the bridge crate with
+  # rustup's cargo and hands Flutter the library to bundle.
+  hooks: ^2.0.2
+  native_toolchain_rust: ^1.0.4
+  intl: any
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  generate: true
+  uses-material-design: true

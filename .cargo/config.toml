@@ -1,0 +1,7 @@
+[alias]
+xtask = "run --package xtask --"
+
+# The Amboss repository is private: fetch it with the git CLI, which has
+# the GitHub credentials (cargo's built-in git has none).
+[net]
+git-fetch-with-cli = true

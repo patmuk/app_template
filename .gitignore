@@ -1,0 +1,21 @@
+**/target/**
+**/.DS_Store
+.jjconflict-*
+.claude/settings.local.json
+.claude/worktrees/**
+**/logs/**
+.direnv/*
+shells/shell_cli/myapp-cli-history
+# >>> shell:kotlin
+shells/shell_kotlin/.gradle/**
+shells/shell_kotlin/local.properties
+# The release upload key's passwords and path (app/build.gradle.kts).
+shells/shell_kotlin/keystore.properties
+shells/shell_kotlin/.kotlin/**
+# Gradle's wrapper is committed (a global `*.jar` would hide it).
+!shells/shell_kotlin/gradle/wrapper/gradle-wrapper.jar
+# <<< shell:kotlin
+# >>> shell:swift_ui,flutter
+**/xcuserdata/**
+**/DerivedData/**
+# <<< shell:swift_ui,flutter

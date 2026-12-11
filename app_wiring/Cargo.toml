@@ -1,0 +1,40 @@
+[package]
+name = "app_wiring"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["lib"]
+
+[features]
+# The tests' calls of `ShellRuntime` (`stamp`, `process`): a scenario that
+# places two events' processing by hand. No bridge enables it.
+test_support = []
+
+[dependencies]
+app_core = { path = "../app_core" }
+amboss_core.workspace = true
+# The runtime itself; this crate is the app's wiring of it.
+# `refinery`: the migrations run through `run_refinery`, which says why
+# they did not run (the open's reason).
+amboss_runtime = { workspace = true, features = ["refinery"] }
+# The clock contract: the jobs' thread reads what is due on the commands'
+# clock capability.
+amboss_capabilities = { workspace = true, features = ["clock"] }
+# The wiring's own crates: the migration set and the texts.
+migrations = { path = "migrations" }
+# The connection the migrations run on (`amboss_runtime::Migrate`).
+rusqlite.workspace = true
+i18n = { path = "i18n" }
+log.workspace = true
+# The locks of the shells' runtime (`runtime::shell`).
+parking_lot.workspace = true
+
+# The process's log sink (`logging`): the unified log, logcat.
+[target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
+oslog = "0.2.0"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"

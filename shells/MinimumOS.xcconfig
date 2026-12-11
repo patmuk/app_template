@@ -1,0 +1,5 @@
+// The app's minimum OS (iOS 26.0 and later). The one place it is written:
+// the Apple shells' Xcode projects take it as their base configuration,
+// nix/apple.nix and the justfile read the line below for rustc, cc and
+// Amboss's Swift builds.
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
