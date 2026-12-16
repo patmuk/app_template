@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
+<!-- The design source of the launch screens – the template's placeholder:
+     the mark over the app icon's dark background, at 1x = 240 × 320 points
+     (dp). `cargo xtask render-icon` (xtask/icon/make_icon.swift) writes from
+     it:
+     - iOS: the asset catalog's colour LaunchBackground (the rect's fill) and
+       image set LaunchMark (the mark, and a tagline if any, transparent,
+       1x / 2x / 3x), which Info.plist's UILaunchScreen names;
+     - Android: res/values/splash_colors.xml (the rect's fill),
+       res/drawable/splash_mark.xml (the mark, sized for the splash icon's
+       192 dp circle) and, with a tagline, res/drawable/splash_tagline.xml
+       (the branding image of Android 12 and later).
+     The tool reads: the first <rect> (the background), the transformed <g>
+     (the mark: the app icon's geometry, app_icon.svg, with its scale 0.85;
+     keep them alike) and every <text> – none here; a tagline is
+     <text x="120" y="…" text-anchor="middle" font-family="system-ui"
+     font-size="…" font-weight="600" fill="#RRGGBB">…</text>, outlined by the
+     tool, since a launch screen cannot read the app's texts. -->
+<rect width="240" height="320" fill="#1C1C1E"></rect>
+<!-- The mark, centred: 5 units a point. -->
+<g transform="translate(120,160) scale(5) translate(-20,-20)">
+<g transform="translate(20,20) scale(0.85) translate(-20,-20)">
+<circle cx="20" cy="20" r="11" fill="none" stroke="#AEAEB2" stroke-width="3.4"></circle>
+<path d="M 15.5 20 A 4.5 4.5 0 0 1 24.5 20 A 4.5 4.5 0 0 1 15.5 20 Z" fill="#AEAEB2"></path>
+</g>
+</g>
+</svg>

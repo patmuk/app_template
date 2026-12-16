@@ -105,6 +105,8 @@ Whatever the URL:
   repository's fresh commit.
 - `.cargo/config.toml` (`git-fetch-with-cli`, "The Amboss repository is
   private") loses its reason once Amboss is public.
+  2026-12-16: gone with the release on the public Amboss 1.0.0
+  (`3b23258`); the lock pins that commit.
 - llm_rules' `https://github.com/patmuk/llm_rules` (`AGENTS.md`, the
   README, `xtask/init.sh`'s `rules_url`, `xtask/tests/init_test.sh`)
   stays if llm_rules goes public there.

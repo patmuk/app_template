@@ -30,7 +30,8 @@ app_core/                 the domain: pure, no IO, no async, no clock
   <sub-crate>/            a pure library a model calls; depends on no model
 app_wiring/               the app's configuration of Amboss's runtime
   migrations/             the SQL migrations
-  i18n/                   the texts, one catalog for every shell
+  i18n/                   the texts, one catalog for every shell: per
+                          language the core's and the shells' file
   myapp_shell_bridge/     the bridge every shell links: Amboss's native
                           transport over the runtime, the core in bytes
 shells/                   UI only: emit events, show views
@@ -42,6 +43,7 @@ shells/                   UI only: emit events, show views
   rust_shell_client/      the CLI's and the tests' hold on the core, in bytes
 tests/shell_integration_tests/   scenarios against the real core
 xtask/                    the repository's tools; src/shells/ a shell's part each
+assets/icon/              the app icon's and the launch screens' design sources
 nix/                      each platform's toolchain, a file each
 plan/, todo.md            todos, decisions, finished work
 LLM/, AGENTS.md           the rules for LLM agents
@@ -117,7 +119,7 @@ says which crates exist.
 A todo list in every shell, to look at and then replace or remove
 (`just remove-sample`). Its files carry `todo` in their names; the files
 that list it (`api/mod.rs`, `domain/mod.rs`, `views/mod.rs`,
-`presentation/src/lib.rs`, the `.ftl` catalogs, the CLI's `main.rs`,
+`presentation/src/lib.rs`, the `.ftl` catalogs of both kinds, the CLI's `main.rs`,
 each shell's `RootScreen`) are rewritten to their empty forms by
 `xtask/remove_sample.sh`. The bridge's shell function call stays: Amboss
 generates the dispatcher in every app. A new general file holds no

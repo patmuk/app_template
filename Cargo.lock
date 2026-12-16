@@ -68,7 +68,7 @@ dependencies = [
 [[package]]
 name = "amboss_apple_peer_wifi"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_apple",
  "amboss_ffi_apple_build",
@@ -80,7 +80,7 @@ dependencies = [
 [[package]]
 name = "amboss_background_wake"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_generator",
@@ -94,7 +94,7 @@ dependencies = [
 [[package]]
 name = "amboss_ble"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -109,7 +109,7 @@ dependencies = [
 [[package]]
 name = "amboss_capabilities"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_apple_peer_wifi",
  "amboss_background_wake",
@@ -140,7 +140,7 @@ dependencies = [
 [[package]]
 name = "amboss_clock"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "chrono",
@@ -149,7 +149,7 @@ dependencies = [
 [[package]]
 name = "amboss_core"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_persistence",
  "flatbuffers",
@@ -162,7 +162,7 @@ dependencies = [
 [[package]]
 name = "amboss_crypto"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "aes-gcm",
  "amboss_device_info",
@@ -184,7 +184,7 @@ dependencies = [
 [[package]]
 name = "amboss_device_info"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -198,7 +198,7 @@ dependencies = [
 [[package]]
 name = "amboss_document_folder"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -215,7 +215,7 @@ dependencies = [
 [[package]]
 name = "amboss_download_staging"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "amboss_private_files",
@@ -227,7 +227,7 @@ dependencies = [
 [[package]]
 name = "amboss_ffi_android"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "jni",
 ]
@@ -235,7 +235,7 @@ dependencies = [
 [[package]]
 name = "amboss_ffi_apple"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "libc",
 ]
@@ -243,12 +243,12 @@ dependencies = [
 [[package]]
 name = "amboss_ffi_apple_build"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 
 [[package]]
 name = "amboss_generator"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "generate_core_api_macro",
  "log",
@@ -262,7 +262,7 @@ dependencies = [
 [[package]]
 name = "amboss_hotspot"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -278,7 +278,7 @@ dependencies = [
 [[package]]
 name = "amboss_i18n"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "flatbuffers",
  "intl_pluralrules",
@@ -288,7 +288,7 @@ dependencies = [
 [[package]]
 name = "amboss_i18n_catalog"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_schema",
  "fluent-syntax",
@@ -299,7 +299,7 @@ dependencies = [
 [[package]]
 name = "amboss_media_library"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_device_info",
  "amboss_ffi_android",
@@ -317,7 +317,7 @@ dependencies = [
 [[package]]
 name = "amboss_nearby"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ble",
  "amboss_generator",
@@ -330,7 +330,7 @@ dependencies = [
 [[package]]
 name = "amboss_pdf"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "pdf-writer",
@@ -343,7 +343,7 @@ dependencies = [
 [[package]]
 name = "amboss_persistence"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "log",
@@ -356,12 +356,12 @@ dependencies = [
 [[package]]
 name = "amboss_platform_events"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 
 [[package]]
 name = "amboss_private_files"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "serde",
@@ -371,7 +371,7 @@ dependencies = [
 [[package]]
 name = "amboss_random"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_generator",
  "getrandom 0.3.4",
@@ -382,7 +382,7 @@ dependencies = [
 [[package]]
 name = "amboss_runtime"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_core",
  "amboss_persistence",
@@ -396,7 +396,7 @@ dependencies = [
 [[package]]
 name = "amboss_schema"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "generate_sql_schema_macro",
  "parse_rust_file_macro",
@@ -408,7 +408,7 @@ dependencies = [
 [[package]]
 name = "amboss_secret_store"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_device_info",
  "amboss_ffi_android",
@@ -423,7 +423,7 @@ dependencies = [
 [[package]]
 name = "amboss_secure_hardware"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_device_info",
  "amboss_ffi_android",
@@ -441,7 +441,7 @@ dependencies = [
 [[package]]
 name = "amboss_shell_ffi"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_persistence",
@@ -453,7 +453,7 @@ dependencies = [
 [[package]]
 name = "amboss_store"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -468,7 +468,7 @@ dependencies = [
 [[package]]
 name = "amboss_text_measure"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -483,7 +483,7 @@ dependencies = [
 [[package]]
 name = "amboss_text_recognition"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -498,7 +498,7 @@ dependencies = [
 [[package]]
 name = "amboss_wifi_aware"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_ffi_android",
  "amboss_ffi_apple",
@@ -512,7 +512,7 @@ dependencies = [
 [[package]]
 name = "amboss_wire"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_apple_peer_wifi",
  "amboss_generator",
@@ -551,7 +551,7 @@ dependencies = [
 
 [[package]]
 name = "app_core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_capabilities",
  "amboss_core",
@@ -568,7 +568,7 @@ dependencies = [
 
 [[package]]
 name = "app_wiring"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_capabilities",
  "amboss_core",
@@ -1021,7 +1021,7 @@ dependencies = [
 [[package]]
 name = "generate_core_api_macro"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "amboss_schema",
  "generate_sql_schema_macro",
@@ -1037,7 +1037,7 @@ dependencies = [
 [[package]]
 name = "generate_sql_schema_macro"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "parse_rust_file_macro",
  "proc-macro2",
@@ -1152,7 +1152,7 @@ dependencies = [
 
 [[package]]
 name = "i18n"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_core",
  "amboss_i18n",
@@ -1438,7 +1438,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "migrations"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "refinery",
  "rusqlite",
@@ -1476,7 +1476,7 @@ dependencies = [
 
 [[package]]
 name = "myapp_shell_bridge"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_capabilities",
  "amboss_shell_ffi",
@@ -1561,7 +1561,7 @@ dependencies = [
 [[package]]
 name = "parse_rust_file_macro"
 version = "1.0.0"
-source = "git+https://github.com/dr-mukherjees-smithery/amboss#e90210494f1ab830a308039c96b9fae0dedf8ee1"
+source = "git+https://github.com/dr-mukherjees-smithery/amboss#3b23258400a47745eced5a99433d42ec33ada045"
 dependencies = [
  "log",
  "proc-macro2",
@@ -1651,7 +1651,7 @@ dependencies = [
 
 [[package]]
 name = "presentation"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_core",
  "amboss_generator",
@@ -1853,7 +1853,7 @@ dependencies = [
 
 [[package]]
 name = "rust_shell_client"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_i18n_catalog",
  "app_wiring",
@@ -1986,7 +1986,7 @@ dependencies = [
 
 [[package]]
 name = "shell_cli"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_capabilities",
  "app_wiring",
@@ -1996,7 +1996,7 @@ dependencies = [
 
 [[package]]
 name = "shell_integration_tests"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_capabilities",
  "app_wiring",
@@ -2553,7 +2553,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "amboss_i18n_catalog",
  "app_wiring",

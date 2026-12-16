@@ -177,6 +177,7 @@ amboss_from() {
 # Amboss and the rules, where they are.
 if [ "$amboss" = github ]; then
     amboss_from git
+    replace "The \`path\` lines are in use" "The \`git\` lines are in use" Cargo.toml
     replace "the sibling checkout \`../amboss\`" "$amboss_url" LLM/LLM_REPO_MAP.md
     replace "\`../amboss/" "\`$amboss_url/blob/main/" LLM/LLM_REPO_MAP.md
     replace "@../amboss/LLM_AMBOSS_APP_RULES.md" \

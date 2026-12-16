@@ -90,7 +90,7 @@ void main() {
         isA<Refused>().having(
           (refused) => refused.phrase,
           'phrase',
-          isA<TextPhrase_TitleEmpty>(),
+          isA<CorePhrase_TitleEmpty>(),
         ),
       ),
     );

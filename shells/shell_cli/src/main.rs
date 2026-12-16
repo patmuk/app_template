@@ -182,7 +182,7 @@ mod tests {
     use std::process::ExitCode;
 
     use app_wiring::i18n::Language;
-    use rust_shell_client::layer::{OpenFailure, ProcessingError, TextPhrase};
+    use rust_shell_client::layer::{CorePhrase, OpenFailure, ProcessingError};
     use rust_shell_client::{CoreError, StartFailed};
 
     use super::{NotStarted, exit_with};
@@ -231,14 +231,14 @@ mod tests {
                 exit_with(Err(Box::new(not_started)), &mut stderr),
                 ExitCode::FAILURE
             );
-            let error_line = TextPhrase::StartFailed {
+            let error_line = CorePhrase::StartFailed {
                 reason: "file is not a database".to_string(),
             };
             assert_eq!(
                 String::from_utf8(stderr).unwrap(),
                 format!(
                     "{}\n{}\n",
-                    TextPhrase::StartFailedUnreadable.text(language),
+                    CorePhrase::StartFailedUnreadable.text(language),
                     error_line.text(language)
                 )
             );
@@ -252,7 +252,7 @@ mod tests {
 mod sample_tests {
     use app_wiring::i18n::Language;
     use rust_shell_client::CoreError;
-    use rust_shell_client::layer::{ProcessingError, TextPhrase};
+    use rust_shell_client::layer::{CorePhrase, ProcessingError};
 
     use super::worded;
 
@@ -262,7 +262,7 @@ mod sample_tests {
                 field: "TodoModel::add.title (TodoTitle)".to_string(),
                 reason: "the title is empty".to_string(),
             },
-            phrase: TextPhrase::TitleEmpty,
+            phrase: CorePhrase::TitleEmpty,
         }
     }
 
@@ -272,7 +272,7 @@ mod sample_tests {
     fn a_refusal_is_worded_in_the_users_language() {
         Language::all().for_each(|language| {
             let line = worded(&refused(), language);
-            assert_eq!(line, TextPhrase::TitleEmpty.text(language));
+            assert_eq!(line, CorePhrase::TitleEmpty.text(language));
             assert!(!line.contains("RefusedArgument"));
         });
     }

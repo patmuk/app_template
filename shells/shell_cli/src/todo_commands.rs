@@ -4,7 +4,7 @@ use app_wiring::api::runtime_api::call_shell_fn;
 use app_wiring::i18n::{Language, Phrase, text};
 use rust_shell_client::layer::shell_fns::ShellFns;
 use rust_shell_client::layer::{
-    TextPhrase, TitleRefusal, TodoId, TodoList, TodoState, TodoTitle, ViewKind, todo_model_event,
+    CorePhrase, TitleRefusal, TodoId, TodoList, TodoState, TodoTitle, ViewKind, todo_model_event,
 };
 use rust_shell_client::shell_call;
 use time::OffsetDateTime;
@@ -58,8 +58,8 @@ fn checked(draft: &str, language: Language) -> Result<Vec<String>, String> {
         .map_err(|error| format!("the title rule did not answer: {error:?}"))?;
     let phrase = match refusal {
         None => return Ok(vec!["ok".to_string()]),
-        Some(TitleRefusal::Empty) => TextPhrase::TitleEmpty,
-        Some(TitleRefusal::TooLong { max }) => TextPhrase::TitleTooLong {
+        Some(TitleRefusal::Empty) => CorePhrase::TitleEmpty,
+        Some(TitleRefusal::TooLong { max }) => CorePhrase::TitleTooLong {
             max: i64::from(max),
         },
     };

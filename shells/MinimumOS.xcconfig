@@ -3,3 +3,12 @@
 // nix/apple.nix and the justfile read the line below for rustc, cc and
 // Amboss's Swift builds.
 IPHONEOS_DEPLOYMENT_TARGET = 26.0
+// >>> shell:swift_ui
+
+// The app's version (MARKETING_VERSION), Cargo.toml's: written by the recipes
+// that write the shell's generated code (`just xcframework`, the run and
+// release recipes) – build output, never tracked. No target of the project
+// sets its own. The include is strict: a build before any of those recipes
+// ran fails, it never takes a version of its own.
+#include "../target/bridge/apple/Version.xcconfig"
+// <<< shell:swift_ui

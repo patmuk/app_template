@@ -27,7 +27,7 @@
 /// source and the translation files: the views, the results and the errors
 /// as Rust values read from their bytes (`<View>::from_bytes`,
 /// `ErrorMessage`, `PhraseMessage`), the events as the bytes they are
-/// emitted as (`<model>_event`), `ViewKind`, and `TextPhrase::text`, which
+/// emitted as (`<model>_event`), `ViewKind`, and `CorePhrase::text`, which
 /// words a phrase with the app's tables.
 #[allow(
     dead_code,
@@ -36,7 +36,7 @@
 )]
 pub mod layer {
     include!(concat!(env!("OUT_DIR"), "/layer.rs"));
-    include!(concat!(env!("OUT_DIR"), "/text_phrase.rs"));
+    include!(concat!(env!("OUT_DIR"), "/core_phrase.rs"));
 }
 
 mod start_failed;
@@ -54,8 +54,8 @@ use app_wiring::runtime::{
 };
 
 use layer::{
-    AppConstants, ErrorMessage, OpenAnswer, OpenOutcome, OpenView, PhraseMessage, ProcessingError,
-    TextPhrase, shell_open,
+    AppConstants, CorePhrase, ErrorMessage, OpenAnswer, OpenOutcome, OpenView, PhraseMessage,
+    ProcessingError, shell_open,
 };
 
 pub use start_failed::{StartFailed, instruction_phrase};
@@ -68,7 +68,7 @@ pub enum CoreError {
     /// error, and the phrase to show where they acted.
     Refused {
         error: ProcessingError,
-        phrase: TextPhrase,
+        phrase: CorePhrase,
     },
     /// Anything else the core answered: a bug, or the outside failing (the
     /// store) – its error, and the core's text of it, which a shell shows.
@@ -369,7 +369,7 @@ fn answered(error: &[u8], phrase: Option<Phrase>) -> CoreError {
 #[cfg(test)]
 mod tests {
     use super::CoreError;
-    use crate::layer::{ProcessingError, TextPhrase};
+    use crate::layer::{CorePhrase, ProcessingError};
 
     // Scenario: a refused blank title is shown as its phrase in English, not
     // as the error's Debug.
@@ -380,11 +380,11 @@ mod tests {
                 field: "TodoModel::add.title (TodoTitle)".to_string(),
                 reason: "the title is empty".to_string(),
             },
-            phrase: TextPhrase::TitleEmpty,
+            phrase: CorePhrase::TitleEmpty,
         };
         assert_eq!(
             refused.to_string(),
-            TextPhrase::TitleEmpty.text(app_wiring::i18n::Language::ENGLISH)
+            CorePhrase::TitleEmpty.text(app_wiring::i18n::Language::ENGLISH)
         );
         assert!(!refused.to_string().contains("RefusedArgument"));
     }

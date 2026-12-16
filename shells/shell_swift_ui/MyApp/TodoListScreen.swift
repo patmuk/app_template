@@ -27,34 +27,34 @@ struct TodoListScreen: View {
                     TodoLine(row: row)
                 }
                 .swipeActions {
-                    Button(TextPhrase.delete.text, role: .destructive) { Task { await todos.delete(row) } }
-                    Button(TextPhrase.rename.text) {
+                    Button(ShellPhrase.delete.text, role: .destructive) { Task { await todos.delete(row) } }
+                    Button(ShellPhrase.rename.text) {
                         newTitle = row.title
                         renaming = row
                     }
                 }
             }
             .overlay {
-                if list.todos.isEmpty { ContentUnavailableView(TextPhrase.noTodos.text, systemImage: "checklist") }
+                if list.todos.isEmpty { ContentUnavailableView(CorePhrase.noTodos.text, systemImage: "checklist") }
             }
-            .navigationTitle(TextPhrase.appTitle.text)
+            .navigationTitle(ShellPhrase.appTitle.text)
             .toolbar {
                 ToolbarItem(placement: .status) {
-                    Text(TextPhrase.openTodos(count: Int64(list.openCount)).text).font(Theme.Text.caption)
+                    Text(CorePhrase.openTodos(count: Int64(list.openCount)).text).font(Theme.Text.caption)
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button(TextPhrase.clearDone.text) { Task { await todos.clearDone() } }
+                    Button(ShellPhrase.clearDone.text) { Task { await todos.clearDone() } }
                         .disabled(list.todos.allSatisfy { $0.state == .open })
                 }
             }
             .safeAreaInset(edge: .bottom) { addField }
-            .alert(TextPhrase.rename.text, isPresented: renamingShown) {
-                TextField(TextPhrase.newTodo.text, text: $newTitle)
-                Button(TextPhrase.save.text) {
+            .alert(ShellPhrase.rename.text, isPresented: renamingShown) {
+                TextField(ShellPhrase.newTodo.text, text: $newTitle)
+                Button(ShellPhrase.save.text) {
                     if let row = renaming { Task { await todos.rename(row, to: newTitle) } }
                 }
                 .disabled(todos.refuses(newTitle))
-                Button(TextPhrase.cancel.text, role: .cancel) {}
+                Button(ShellPhrase.cancel.text, role: .cancel) {}
             }
         }
     }
@@ -62,12 +62,12 @@ struct TodoListScreen: View {
     private var addField: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.detail) {
             HStack(spacing: Theme.Spacing.related) {
-                TextField(TextPhrase.newTodo.text, text: $draft)
+                TextField(ShellPhrase.newTodo.text, text: $draft)
                     .font(Theme.Text.body)
                     .padding(Theme.Spacing.related)
                     .background(Theme.Colors.field, in: .rect(cornerRadius: Theme.Radius.control))
                     .onSubmit(add)
-                Button(TextPhrase.add.text, action: add)
+                Button(ShellPhrase.add.text, action: add)
                     .frame(minHeight: Theme.Size.touch)
                     .disabled(todos.refuses(draft))
             }
@@ -124,7 +124,7 @@ extension TodoRow {
 @MainActor
 final class TodoListState {
     let list: PulledView<TodoList>
-    private(set) var refusal: TextPhrase?
+    private(set) var refusal: CorePhrase?
     @ObservationIgnored private let client: CoreClient
     @ObservationIgnored private let fns: ShellFns
 

@@ -8,7 +8,7 @@ use super::Shell;
 
 const IMPORTS: TypedFlutterImports = TypedFlutterImports {
     // The schema's Dart typed layer (`cargo xtask schema --flutter`), where
-    // the phrases' `TextPhrase` is.
+    // the phrases' `CorePhrase` is.
     layer: "package:myapp/schema/app.dart",
     // gen-l10n's output (`l10n.yaml`).
     l10n: "package:myapp/i18n_generated/l10n/app_localizations.dart",

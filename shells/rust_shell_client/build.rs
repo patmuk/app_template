@@ -1,8 +1,8 @@
 //! The schema's Rust typed layer, written into `OUT_DIR`: what crosses,
 //! read from the core crate (`app_core`) with the phrases' part of the
 //! translation files (`app_wiring/i18n/locales`) merged in, as `layer.rs`,
-//! and the layer's `TextPhrase` worded by the app's tables as
-//! `text_phrase.rs`. No tool runs: the layer reads and writes with
+//! and the layer's `CorePhrase` worded by the app's tables as
+//! `core_phrase.rs`. No tool runs: the layer reads and writes with
 //! `app_wiring::flat`.
 
 use std::path::PathBuf;
@@ -52,7 +52,7 @@ fn write_layer() -> Result<(), String> {
     write_rust_typed(
         &catalog,
         LOCALES_NAMED,
-        &out.join("text_phrase.rs"),
+        &out.join("core_phrase.rs"),
         "app_wiring::i18n",
     )
     .map_err(|error| error.to_string())

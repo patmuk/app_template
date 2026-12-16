@@ -336,7 +336,7 @@ class TodoListState {
   final PulledView<TodoList?> list;
 
   /// Why the last event was refused, to show; none once one went through.
-  final ValueNotifier<TextPhrase?> refusal = ValueNotifier(null);
+  final ValueNotifier<CorePhrase?> refusal = ValueNotifier(null);
 
   bool _disposed = false;
 
@@ -391,7 +391,7 @@ class TodoListState {
     }
   }
 
-  void _show(TextPhrase? phrase) {
+  void _show(CorePhrase? phrase) {
     if (!_disposed) refusal.value = phrase;
   }
 

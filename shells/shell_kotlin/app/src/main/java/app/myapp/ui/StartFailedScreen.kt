@@ -26,14 +26,14 @@ import androidx.compose.ui.platform.LocalContext
 import app.myapp.core.NotSetAsideShown
 import app.myapp.core.StartFailure
 import app.myapp.core.phrase
+import app.myapp.schema.ShellPhrase_Cancel
+import app.myapp.schema.ShellPhrase_CopyError
+import app.myapp.schema.ShellPhrase_NotSetAside
+import app.myapp.schema.ShellPhrase_StartFresh
+import app.myapp.schema.ShellPhrase_StartFreshConfirm
+import app.myapp.schema.ShellPhrase_StartFreshConfirmTitle
+import app.myapp.schema.ShellPhrase_TryAgain
 import app.myapp.schema.StartAction
-import app.myapp.schema.TextPhrase_Cancel
-import app.myapp.schema.TextPhrase_CopyError
-import app.myapp.schema.TextPhrase_NotSetAside
-import app.myapp.schema.TextPhrase_StartFresh
-import app.myapp.schema.TextPhrase_StartFreshConfirm
-import app.myapp.schema.TextPhrase_StartFreshConfirmTitle
-import app.myapp.schema.TextPhrase_TryAgain
 import app.myapp.schema.text
 import kotlinx.coroutines.launch
 
@@ -70,7 +70,7 @@ fun StartFailedScreen(failure: StartFailure, notSetAside: NotSetAsideShown?, try
         notSetAside?.let {
             SelectionContainer {
                 Text(
-                    TextPhrase_NotSetAside(it.reason).text(context),
+                    ShellPhrase_NotSetAside(it.reason).text(context),
                     style = Texts.caption,
                     color = core?.refusal ?: Colors.secondary,
                 )
@@ -79,31 +79,31 @@ fun StartFailedScreen(failure: StartFailure, notSetAside: NotSetAsideShown?, try
         actions.forEach { action ->
             when (action) {
                 StartAction.TryAgain -> TextButton(onClick = tryAgain, modifier = Modifier.heightIn(min = Sizes.touch)) {
-                    Text(TextPhrase_TryAgain.text(context))
+                    Text(ShellPhrase_TryAgain.text(context))
                 }
                 StartAction.StartFresh -> TextButton(
                     onClick = { confirmingStartFresh = true },
                     modifier = Modifier.heightIn(min = Sizes.touch),
-                ) { Text(TextPhrase_StartFresh.text(context)) }
+                ) { Text(ShellPhrase_StartFresh.text(context)) }
             }
         }
         TextButton(
             onClick = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(null, copied))) } },
             modifier = Modifier.heightIn(min = Sizes.touch),
-        ) { Text(TextPhrase_CopyError.text(context)) }
+        ) { Text(ShellPhrase_CopyError.text(context)) }
     }
     if (confirmingStartFresh) {
         AlertDialog(
             onDismissRequest = { confirmingStartFresh = false },
-            title = { Text(TextPhrase_StartFreshConfirmTitle.text(context)) },
-            text = { Text(TextPhrase_StartFreshConfirm.text(context)) },
+            title = { Text(ShellPhrase_StartFreshConfirmTitle.text(context)) },
+            text = { Text(ShellPhrase_StartFreshConfirm.text(context)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmingStartFresh = false
                     startFresh()
-                }) { Text(TextPhrase_StartFresh.text(context)) }
+                }) { Text(ShellPhrase_StartFresh.text(context)) }
             },
-            dismissButton = { TextButton(onClick = { confirmingStartFresh = false }) { Text(TextPhrase_Cancel.text(context)) } },
+            dismissButton = { TextButton(onClick = { confirmingStartFresh = false }) { Text(ShellPhrase_Cancel.text(context)) } },
         )
     }
 }

@@ -36,7 +36,7 @@ void main() {
 
     expect(
       phrase,
-      isA<TextPhrase_StartFailed>().having(
+      isA<CorePhrase_StartFailed>().having(
         (phrase) => phrase.reason,
         'reason',
         'the disk is full',

@@ -1,13 +1,13 @@
 package app.myapp.core
 
+import app.myapp.schema.CorePhrase_StartFailed
+import app.myapp.schema.CorePhrase_StartFailedUnreadable
 import app.myapp.schema.OpenFailure
 import app.myapp.schema.ShellFnArgs_StartHelp
 import app.myapp.schema.ShellFns
 import app.myapp.schema.StartAction
 import app.myapp.schema.StartHelp
 import app.myapp.schema.StartInstruction
-import app.myapp.schema.TextPhrase_StartFailed
-import app.myapp.schema.TextPhrase_StartFailedUnreadable
 import ch.smithery.amboss.shell.ShellFailure
 import com.google.flatbuffers.FlatBufferBuilder
 import org.junit.Assert.assertEquals
@@ -36,8 +36,8 @@ class StartFailureTest {
 
         assertEquals(listOf(ShellFnArgs_StartHelp(OpenFailure.Unreadable, false)), asked)
         assertEquals(StartHelp(StartInstruction.Unreadable, listOf(StartAction.StartFresh)), failure.help)
-        assertEquals(TextPhrase_StartFailedUnreadable, failure.help?.instruction?.phrase)
-        assertEquals(TextPhrase_StartFailed("the core's text"), failure.errorLine)
+        assertEquals(CorePhrase_StartFailedUnreadable, failure.help?.instruction?.phrase)
+        assertEquals(CorePhrase_StartFailed("the core's text"), failure.errorLine)
     }
 
     // Scenario: the rule cannot be asked – the app's library did not load,

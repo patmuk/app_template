@@ -60,10 +60,13 @@ commit is made. Standing scopes: `tooling`, `shells`, `plan`, `llm`,
 | File                                                   | Regenerate with      |
 |--------------------------------------------------------|----------------------|
 | `target/schema/app.fbs` (the schema every shell's typed layer is written from) | `cargo xtask schema` (in the recipes below) |
-| `target/bridge/apple/**` (the xcframework, the schema's Swift typed layer and flatc's code, the string catalog, the link to Amboss's `AmbossShell` package) | `just xcframework` <!-- shell:swift_ui --> |
-| `target/bridge/android/**` (the library, the schema's Kotlin typed layer – it reads the bytes itself, no flatc –, the string resources) | `just android` <!-- shell:kotlin --> |
+| `assets/icon/for_web/` (the app icon as flat SVGs for the web, one per appearance) | `cargo xtask render-icon`, from `assets/icon/app_icon.svg` – change the SVG, never the output |
+| `shells/shell_swift_ui/MyApp/AppIcon.icon` (the app icon, its layers per appearance), `MyApp/Assets.xcassets`'s `LaunchBackground` and `LaunchMark` (the launch screen, named by `Support/Info.plist`'s `UILaunchScreen`) | `cargo xtask render-icon`, from `assets/icon/app_icon.svg` and `splash.svg` <!-- shell:swift_ui --> |
+| `shells/shell_kotlin/app/src/main/res/values/splash_colors.xml`, `res/drawable/splash_mark.xml` (the launch screen; the theme `Theme.App.Starting` in `res/values/themes.xml`) | `cargo xtask render-icon`, from `assets/icon/splash.svg` <!-- shell:kotlin --> |
+| `target/bridge/apple/**` (the xcframework, the schema's Swift typed layer and flatc's code, the string catalog, `CorePhrase+Text.swift` and `ShellPhrase.swift`, the link to Amboss's `AmbossShell` package, `Version.xcconfig`: `Cargo.toml`'s version as `MARKETING_VERSION`, which `shells/MinimumOS.xcconfig` includes – the Xcode project sets none of its own) | `just xcframework`; `Version.xcconfig` also every recipe that builds the app <!-- shell:swift_ui --> |
+| `target/bridge/android/**` (the library, the schema's Kotlin typed layer – it reads the bytes itself, no flatc –, the string resources, `PhraseText.kt` and `ShellPhrase.kt`) | `just android` <!-- shell:kotlin --> |
 | `shells/shell_flutter/lib/schema/` (the schema's Dart typed layer and flatc's readers), `lib/i18n_generated/` (the `.arb` files, `phrase_text.dart`, gen-l10n's `AppLocalizations`) | `just flutter-gen`; the bridge's library is built by the package's build hook (`hook/build.dart`) at each `flutter test` / `flutter build` <!-- shell:flutter --> |
-| `layer.rs`, `text_phrase.rs` in the `OUT_DIR` of `rust_shell_client` (the Rust shells' typed layer) | a build; a fix goes into the generator |
+| `layer.rs`, `core_phrase.rs` in the `OUT_DIR` of `rust_shell_client` (the Rust shells' typed layer) | a build; a fix goes into the generator |
 | what Amboss's macros expand to                         | a build; a fix goes into the generator |
 
 ## Fresh workspace

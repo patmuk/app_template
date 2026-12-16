@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.myapp.core.CoreClient
 import app.myapp.core.NotSetAsideShown
 import app.myapp.core.StartFailure
@@ -52,6 +53,9 @@ import kotlinx.coroutines.withContext
  */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The launch screen (Theme.App.Starting) hands over to the app's
+        // theme; before super.onCreate, as the library asks.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         Core.open(this)
         enableEdgeToEdge()

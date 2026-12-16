@@ -10,7 +10,8 @@
 		BC00000000000000000000A1 /* app.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000001 /* app.swift */; };
 		BC00000000000000000000A2 /* MyAppCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BC000000000000000000002 /* MyAppCore.xcframework */; };
 		BC00000000000000000000A4 /* libMyAppCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BC000000000000000000004 /* libMyAppCore.a */; };
-		BC00000000000000000000A5 /* TextPhrase+Text.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000006 /* TextPhrase+Text.swift */; };
+		BC00000000000000000000A5 /* CorePhrase+Text.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000006 /* CorePhrase+Text.swift */; };
+		BC00000000000000000000AC /* ShellPhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000010 /* ShellPhrase.swift */; };
 		BC00000000000000000000A6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000007 /* Localizable.xcstrings */; };
 		BC00000000000000000000A7 /* app_generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC000000000000000000009 /* app_generated.swift */; };
 		BC00000000000000000000A8 /* FlatBuffers in Frameworks */ = {isa = PBXBuildFile; productRef = BC00000000000000000000B3 /* FlatBuffers */; };
@@ -49,7 +50,8 @@
 		109350643084CF80008D049A /* MyAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC000000000000000000001 /* app.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = app.swift; path = ../../target/bridge/apple/generated/app.swift; sourceTree = SOURCE_ROOT; };
 		BC000000000000000000002 /* MyAppCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MyAppCore.xcframework; path = ../../target/bridge/apple/MyAppCore.xcframework; sourceTree = SOURCE_ROOT; };
-		BC000000000000000000006 /* TextPhrase+Text.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TextPhrase+Text.swift"; path = "../../target/bridge/apple/generated/TextPhrase+Text.swift"; sourceTree = SOURCE_ROOT; };
+		BC000000000000000000006 /* CorePhrase+Text.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CorePhrase+Text.swift"; path = "../../target/bridge/apple/generated/CorePhrase+Text.swift"; sourceTree = SOURCE_ROOT; };
+		BC000000000000000000010 /* ShellPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShellPhrase.swift; path = ../../target/bridge/apple/generated/ShellPhrase.swift; sourceTree = SOURCE_ROOT; };
 		BC000000000000000000007 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = ../../target/bridge/apple/generated/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
 		BC000000000000000000008 /* MinimumOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = MinimumOS.xcconfig; path = ../MinimumOS.xcconfig; sourceTree = SOURCE_ROOT; };
 		BC000000000000000000004 /* libMyAppCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMyAppCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -129,7 +131,8 @@
 			children = (
 				BC000000000000000000001 /* app.swift */,
 				BC000000000000000000009 /* app_generated.swift */,
-				BC000000000000000000006 /* TextPhrase+Text.swift */,
+				BC000000000000000000006 /* CorePhrase+Text.swift */,
+				BC000000000000000000010 /* ShellPhrase.swift */,
 				BC000000000000000000007 /* Localizable.xcstrings */,
 				BC000000000000000000002 /* MyAppCore.xcframework */,
 			);
@@ -394,7 +397,8 @@
 			files = (
 				BC00000000000000000000A1 /* app.swift in Sources */,
 				BC00000000000000000000A7 /* app_generated.swift in Sources */,
-				BC00000000000000000000A5 /* TextPhrase+Text.swift in Sources */,
+				BC00000000000000000000A5 /* CorePhrase+Text.swift in Sources */,
+				BC00000000000000000000AC /* ShellPhrase.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -558,14 +562,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "MyApp";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -595,14 +597,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "MyApp";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -624,7 +624,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -645,7 +644,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -665,7 +663,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -685,7 +682,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.myapp.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;

@@ -162,7 +162,7 @@ private func todoListBytes(_ rows: [TodoRow]) -> Data {
 
 /// The `PhraseMessage` of `phrase`, a phrase without values: the union's
 /// member whose tag reads as it, an empty table.
-private func phraseBytes(_ phrase: TextPhrase) -> Data {
+private func phraseBytes(_ phrase: CorePhrase) -> Data {
     for tag in UInt8(1)...UInt8.max {
         var b = FlatBufferBuilder(initialSize: 64)
         let empty = b.startTable(with: 0)
@@ -174,5 +174,5 @@ private func phraseBytes(_ phrase: TextPhrase) -> Data {
         let bytes = b.sizedByteArray
         if (try? PhraseMessage(bytes))?.phrase == phrase { return Data(bytes) }
     }
-    preconditionFailure("no tag of the schema's TextPhrase reads as \(phrase)")
+    preconditionFailure("no tag of the schema's CorePhrase reads as \(phrase)")
 }

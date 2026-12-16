@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="1024" height="1024">
+<!-- The design source of the app icon – the template's placeholder: a ring
+     and a dot. `cargo xtask render-icon` (xtask/icon/make_icon.swift)
+     derives the iOS icon's layers and the web SVGs from the mark below (the
+     background rect is not read: the tool gives the layers their
+     backgrounds and swaps the mark's colour #AEAEB2 per appearance). Each
+     <g id="…"> of the mark is one layer of the icon, the later ones in
+     front. Shapes: stroked circles, lines and paths, or filled paths
+     (absolute M, L, Q, T, A, Z). Rerun the tool after a change; mark.svg
+     and splash.svg carry the same geometry. -->
+<rect width="40" height="40" fill="#1C1C1E"></rect><g transform="translate(20,20) scale(0.85) translate(-20,-20)">
+<g id="ring">
+<circle cx="20" cy="20" r="11" fill="none" stroke="#AEAEB2" stroke-width="3.4"></circle>
+</g>
+<g id="dot">
+<path d="M 15.5 20 A 4.5 4.5 0 0 1 24.5 20 A 4.5 4.5 0 0 1 15.5 20 Z" fill="#AEAEB2"></path>
+</g>
+</g></svg>

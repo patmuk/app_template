@@ -49,7 +49,8 @@ stays() {
 # The marked parts. With one shell left the marks themselves go.
 marked=()
 for file in justfile flake.nix rust-toolchain.toml .gitignore README.md LLM/*.md \
-    xtask/src/shells/mod.rs xtask/remove_sample.sh app_wiring/*_shell_bridge/Cargo.toml; do
+    shells/MinimumOS.xcconfig xtask/src/shells/mod.rs xtask/remove_sample.sh xtask/icon/make_icon.swift \
+    app_wiring/*_shell_bridge/Cargo.toml; do
     if [ -f "$file" ]; then marked+=("$file"); fi
 done
 KEPT="${kept[*]}" perl -i -ne '

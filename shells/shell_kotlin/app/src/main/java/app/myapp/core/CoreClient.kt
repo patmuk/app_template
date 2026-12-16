@@ -2,12 +2,12 @@ package app.myapp.core
 
 import android.util.Log
 import app.myapp.schema.AppConstants
+import app.myapp.schema.CorePhrase
 import app.myapp.schema.ErrorMessage
 import app.myapp.schema.OpenView
 import app.myapp.schema.OpenedView
 import app.myapp.schema.PhraseMessage
 import app.myapp.schema.ProcessingError
-import app.myapp.schema.TextPhrase
 import ch.smithery.amboss.shell.PulledView
 import ch.smithery.amboss.shell.ShellFailure
 import ch.smithery.amboss.shell.ShellNotices
@@ -159,7 +159,7 @@ internal fun ByteBuffer.copied(): ByteArray = ByteArray(remaining()).also { get(
 /** How a call to the core ended when it did not answer, read by the typed layer. */
 sealed class CoreError(message: String) : Exception(message) {
     /** An event the core refused for a reason the user can answer: the phrase to show where they acted (`phrase.text(context)`). */
-    class Refused(val phrase: TextPhrase) : CoreError("refused: $phrase")
+    class Refused(val phrase: CorePhrase) : CoreError("refused: $phrase")
 
     /** Anything else the core answered a call with: a bug, or the outside failing (the store); its message is the core's text of it. */
     class Failed(val error: ProcessingError, message: String) : CoreError(message)

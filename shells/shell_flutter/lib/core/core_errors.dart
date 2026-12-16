@@ -5,7 +5,7 @@ import '../schema/app.dart';
 final class Refused implements Exception {
   const Refused(this.phrase);
 
-  final TextPhrase phrase;
+  final CorePhrase phrase;
 
   @override
   String toString() => 'Refused: ${phrase.runtimeType}';

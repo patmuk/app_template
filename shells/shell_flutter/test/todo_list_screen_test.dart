@@ -26,8 +26,8 @@ final _constants = AppConstants(
   ).toBytes(),
 );
 
-final _titleEmpty = TextPhrase_TitleEmpty(
-  flat.TextPhraseTitleEmptyObjectBuilder().toBytes(),
+final _titleEmpty = CorePhrase_TitleEmpty(
+  flat.CorePhraseTitleEmptyObjectBuilder().toBytes(),
 );
 
 typedef _Row = ({int id, String title, bool done});

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launch screen (androidx.core:core-splashscreen): the mark over the
+     splash background, then the app's own theme. The mark and the
+     background colour are generated (`cargo xtask render-icon`, from
+     assets/icon/splash.svg): res/drawable/splash_mark.xml,
+     res/values/splash_colors.xml. A tagline in splash.svg is written as
+     res/drawable/splash_tagline.xml: Android 12 and later show it from a
+     res/values-v31/themes.xml with this style and
+     <item name="android:windowSplashScreenBrandingImage">@drawable/splash_tagline</item>. -->
+<resources>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
+        <item name="postSplashScreenTheme">@android:style/Theme.Material.NoActionBar</item>
+    </style>
+</resources>

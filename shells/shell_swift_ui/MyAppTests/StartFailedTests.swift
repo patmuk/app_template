@@ -18,7 +18,7 @@ struct StartFailedTests {
     // says – its instruction worded, its actions – and the core's text as
     // the line under it; an open not made is a bug to report.
     @Test func theScreenTellsWhatTheCoresRuleSays() {
-        let cases: [(StartFailure, TextPhrase, [StartAction])] = [
+        let cases: [(StartFailure, CorePhrase, [StartAction])] = [
             (failed(.storageFull, mayOpenAgain: true), .startFailedStorageFull, [.tryAgain]),
             (failed(.unreadable, mayOpenAgain: false), .startFailedUnreadable, [.startFresh]),
             (failed(.newerVersion, mayOpenAgain: false), .startFailedNewerVersion, []),

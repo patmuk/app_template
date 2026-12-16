@@ -62,11 +62,23 @@ rules.
   fails while the migrations and the declared schema differ.
 - A refusal the user can answer is worded in `app_wiring/i18n`
   (`refusal`, one module per model; a refused argument by its
-  `RefusedArgument` arm, the error read back by its type); the catalogs are
-  `app_wiring/i18n/locales/<tag>.ftl`, numbers are `i64`.
+  `RefusedArgument` arm, the error read back by its type); numbers are
+  `i64`.
+- A language's texts are two files in `app_wiring/i18n/locales/`, an id
+  in exactly one of them; a plain `<tag>.ftl` is refused.
+  `<tag>.core.ftl` holds the phrases: what Rust names as a variant of
+  `Phrase` (a refusal's phrase, a line the CLI prints, a test) and what
+  crosses to a shell inside a view or an error – at most 255. A shell
+  reads a phrase as its typed layer's `CorePhrase` and words it with
+  `text`. `<tag>.shell.ftl` holds the texts a screen names itself (a
+  title, a button), which never cross; `en.shell.ftl` is required. Swift
+  and Kotlin name one by the generated `ShellPhrase`
+  (`ShellPhrase.cancel.text`, `ShellPhrase_Cancel.text(context)`), Dart
+  by gen-l10n's `AppLocalizations` (`l.cancel`), which holds both kinds;
+  Rust words phrases only, so a text the CLI prints is a phrase.
 - A value the domain tells that a view holds – a notice, a reason – is
   marked `#[amboss::worded]` in the core and crosses as its phrase
-  (`TextPhrase`): its phrase in an exhaustive `match` of
+  (`CorePhrase`): its phrase in an exhaustive `match` of
   `app_wiring/i18n`, Amboss's generated `Phrasing` written with it and
   handed as `AppCapabilitiesImpl::new`'s last argument wherever the
   capabilities are built (the bridge, the CLI, the integration tests);
@@ -165,7 +177,7 @@ rules.
 - A screen's state is an `@Observable` class holding
   `client.view(ViewKind.x.rawValue, initial) { try X([UInt8]($0)) }` (one
   Amboss `PulledView` per kind and arguments, shared) and the events
-  it emits (`client.emit(XEvent.y(…))`), a refusal's `TextPhrase`
+  it emits (`client.emit(XEvent.y(…))`), a refusal's `CorePhrase`
   beside them (`CoreError.refused`).
 - The boot (`MyAppApp.swift`): `AmbossShellRuntime.open(message:views:)`
   naming `RootScreen.views`, the answer read as `OpenAnswer`, and
@@ -195,7 +207,7 @@ rules.
 - A screen's state class over
   `client.view(ViewKind.X.value, initial) { X.fromBytes(it) }` (a
   `PulledView`; the screen collects its `value`) and
-  `client.emit(XEvent.y(…))`, a refusal's `TextPhrase` from
+  `client.emit(XEvent.y(…))`, a refusal's `CorePhrase` from
   `CoreError.Refused`; the screen remembers it per client.
 - The boot (`MainActivity.kt`'s `Core`):
   `AmbossShellRuntime.open(message, views)` naming `rootScreenViews`,
@@ -236,7 +248,7 @@ rules.
   (`lib/core/start_failure.dart`, read off `NotStarted`'s `failure` and
   `mayOpenAgain`), shown by `lib/ui/start_failed_screen.dart`; `MyApp`
   opens again and sets the state aside (`NativeCoreBridge.setAside`, the
-  C ABI's `amboss_shell_set_aside`). The typed layer's `TextPhrase` is
+  C ABI's `amboss_shell_set_aside`). The typed layer's `CorePhrase` is
   read from bytes only, so the screen words a `StartInstruction` itself
   (`StartInstructionText`). `test/start_failed_screen_test.dart` tests
   the rule's screen per reason, its fallback, a long text and the
@@ -245,7 +257,7 @@ rules.
 - A screen's state class over `client.view(ViewKind.x.value, initial,
   X.new)` (one `PulledView` per kind and arguments, the client's: a screen
   listens to it, never disposes it) and `client.emit(XEvent.y(…))`, a
-  refusal's `TextPhrase` from `Refused` in a `ValueNotifier`; the screen
+  refusal's `CorePhrase` from `Refused` in a `ValueNotifier`; the screen
   makes it once and takes its `ShellFns` injectable. A screen's test hands
   it a `CoreClient` over a fake `CoreBridge`; `integration_test/` runs on
   the real core, over a database that stays between runs.

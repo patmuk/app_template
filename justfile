@@ -69,6 +69,9 @@ GENERATED := CORE_DIR + '/generated'
 # wherever cargo has amboss_shell_ffi; the Xcode project references it at
 # this path.
 AMBOSS_SHELL_PACKAGE := CORE_DIR + '/AmbossShell'
+# The app's version for Xcode, written from Cargo.toml (`_version-xcconfig`);
+# shells/MinimumOS.xcconfig includes it.
+VERSION_XCCONFIG := CORE_DIR + '/Version.xcconfig'
 # <<< shell:swift_ui
 
 # -------------------------------------------------------------------
@@ -202,14 +205,14 @@ lint:
 # -------------------------------------------------------------------
 
 # Build the bridge for device, simulator and Catalyst, write the schema's Swift typed layer and the texts, assemble the xcframework
-xcframework: _bridge-libs _swift-layer _i18n-apple _amboss-shell-package _assemble-xcframework
+xcframework: _bridge-libs _swift-layer _i18n-apple _version-xcconfig _amboss-shell-package _assemble-xcframework
     @touch "{{ XCFRAMEWORK_STAMP }}"
     @echo "✅ {{ XCFRAMEWORK }} and {{ GENERATED }}/app.swift"
 
 # Builds the xcframework when it is missing or older than any Rust source,
 # manifest or lock it is made of, or than the minimum OS it is built for
-# (the run recipes depend on it).
-_xcframework-fresh:
+# (the run recipes depend on it). The version is written either way.
+_xcframework-fresh: _version-xcconfig
     #!/usr/bin/env bash
     set -euo pipefail
     stamp="{{ XCFRAMEWORK_STAMP }}"
@@ -243,9 +246,29 @@ _swift-layer:
     flatc --swift -o {{ GENERATED }} target/schema/app.fbs
 
 # The translations (app_wiring/i18n/locales) as the app's string catalog and
-# the Swift that words the layer's `TextPhrase` with it, beside the layer.
+# the Swift that words the layer's `CorePhrase` with it and holds the shells'
+# texts as `ShellPhrase`, beside the layer.
 _i18n-apple:
     cargo run -p xtask -- i18n --apple {{ GENERATED }}
+
+# The app's version, `[workspace.package] version` of Cargo.toml – the one
+# place it is written –, as Xcode's MARKETING_VERSION: every target's, through
+# the project's base configuration (MinimumOS.xcconfig includes this file).
+# Gradle reads Cargo.toml itself. Written only when it changed, so Xcode sees
+# no new configuration at every run.
+_version-xcconfig:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+    if [ -z "$version" ]; then
+        echo "no version in Cargo.toml's [workspace.package]" >&2
+        exit 1
+    fi
+    line="MARKETING_VERSION = $version"
+    mkdir -p "{{ CORE_DIR }}"
+    if [ "$(cat "{{ VERSION_XCCONFIG }}" 2>/dev/null)" != "$line" ]; then
+        printf '%s\n' "$line" >"{{ VERSION_XCCONFIG }}"
+    fi
 
 # Amboss's Swift package, where cargo has amboss_shell_ffi (the sibling Amboss
 # checkout the root Cargo.toml links by path, or cargo's git checkout), linked
@@ -309,7 +332,8 @@ _kotlin-layer:
     cargo run -p xtask -- schema --kotlin {{ KOTLIN_GENERATED }}
 
 # The translations as Android string resources and the Kotlin that words the
-# layer's `TextPhrase` with them (Gradle takes both from target/bridge/android).
+# layer's `CorePhrase` with them and holds the shells' texts as `ShellPhrase`
+# (Gradle takes both from target/bridge/android).
 _i18n-android:
     cargo run -p xtask -- i18n --android {{ ANDROID_BRIDGE }}
 
@@ -479,8 +503,8 @@ run-mac *ARGS: _xcframework-fresh
 # xtask/build_number.sh - the minutes since 2026-07-01 00:00 UTC, the same
 # count Android's versionCode takes - whatever
 # the project's CURRENT_PROJECT_VERSION says; BUILD_NUMBER=… sets another.
-# Their version is Cargo.toml's, whatever the project's MARKETING_VERSION
-# says. A stale xcframework is rebuilt first.
+# Their version is Cargo.toml's: `_xcframework-fresh` writes it for Xcode
+# (`_version-xcconfig`). A stale xcframework is rebuilt first.
 
 # Archive the iPhone and the Mac app for the App Store; MODE: xcode (open them in Xcode) or upload
 release MODE='xcode': _xcframework-fresh
@@ -493,7 +517,7 @@ release MODE='xcode': _xcframework-fresh
     archives="target/archives"
     mkdir -p "$archives"
     build_number="$(xtask/build_number.sh)"
-    version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+    version="$(sed -n 's/^MARKETING_VERSION = //p' "{{ VERSION_XCCONFIG }}")"
     echo "Version $version, build number $build_number"
     archive() {
         rm -rf "$archives/{{ SCHEME }}-$1.xcarchive"
@@ -502,7 +526,7 @@ release MODE='xcode': _xcframework-fresh
             -derivedDataPath "{{ DERIVED_DATA }}" \
             -archivePath "$archives/{{ SCHEME }}-$1.xcarchive" \
             -allowProvisioningUpdates \
-            MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$build_number" archive
+            CURRENT_PROJECT_VERSION="$build_number" archive
     }
     archive ios 'generic/platform=iOS'
     archive mac 'generic/platform=macOS,variant=Mac Catalyst'

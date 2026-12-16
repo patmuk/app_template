@@ -50,13 +50,13 @@ struct StartFailure {
 
     /// The line under the instruction – the only line where the rule could
     /// not be asked –: the core's text of the error.
-    var errorLine: TextPhrase { .startFailed(reason: message) }
+    var errorLine: CorePhrase { .startFailed(reason: message) }
 }
 
 extension StartInstruction {
     /// The phrase the screen words it with: the catalog's
     /// `start-failed-<instruction>`.
-    var phrase: TextPhrase {
+    var phrase: CorePhrase {
         switch self {
         case .storageFull: .startFailedStorageFull
         case .noAccess: .startFailedNoAccess
@@ -104,7 +104,7 @@ struct StartFailedScreen: View {
                     .foregroundStyle(Theme.Colors.secondary)
                     .textSelection(.enabled)
                 if let notSetAside {
-                    Text(TextPhrase.notSetAside(reason: notSetAside.reason).text)
+                    Text(ShellPhrase.notSetAside(reason: notSetAside.reason).text)
                         .font(Theme.Text.caption)
                         .foregroundStyle(failure.constants.map { Theme.Core($0).refusal } ?? Theme.Colors.secondary)
                         .textSelection(.enabled)
@@ -112,24 +112,24 @@ struct StartFailedScreen: View {
                 ForEach(actions, id: \.self) { action in
                     switch action {
                     case .tryAgain:
-                        Button(TextPhrase.tryAgain.text, action: tryAgain)
+                        Button(ShellPhrase.tryAgain.text, action: tryAgain)
                             .frame(minHeight: Theme.Size.touch)
                     case .startFresh:
-                        Button(TextPhrase.startFresh.text) { confirmingStartFresh = true }
+                        Button(ShellPhrase.startFresh.text) { confirmingStartFresh = true }
                             .frame(minHeight: Theme.Size.touch)
                     }
                 }
-                Button(TextPhrase.copyError.text) { UIPasteboard.general.string = copied }
+                Button(ShellPhrase.copyError.text) { UIPasteboard.general.string = copied }
                     .frame(minHeight: Theme.Size.touch)
             }
             .frame(maxWidth: .infinity, alignment: .topLeading)
             .padding(.all, failure.constants.map { Theme.Core($0).screen })
         }
-        .alert(TextPhrase.startFreshConfirmTitle.text, isPresented: $confirmingStartFresh) {
-            Button(TextPhrase.startFresh.text, action: startFresh)
-            Button(TextPhrase.cancel.text, role: .cancel) {}
+        .alert(ShellPhrase.startFreshConfirmTitle.text, isPresented: $confirmingStartFresh) {
+            Button(ShellPhrase.startFresh.text, action: startFresh)
+            Button(ShellPhrase.cancel.text, role: .cancel) {}
         } message: {
-            Text(TextPhrase.startFreshConfirm.text)
+            Text(ShellPhrase.startFreshConfirm.text)
         }
     }
 

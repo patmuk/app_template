@@ -2,18 +2,18 @@ package app.myapp.core
 
 import android.util.Log
 import app.myapp.schema.AppConstants
+import app.myapp.schema.CorePhrase
+import app.myapp.schema.CorePhrase_StartFailed
+import app.myapp.schema.CorePhrase_StartFailedBug
+import app.myapp.schema.CorePhrase_StartFailedNewerVersion
+import app.myapp.schema.CorePhrase_StartFailedNoAccess
+import app.myapp.schema.CorePhrase_StartFailedOther
+import app.myapp.schema.CorePhrase_StartFailedStorageFull
+import app.myapp.schema.CorePhrase_StartFailedUnreadable
 import app.myapp.schema.OpenFailure
 import app.myapp.schema.ShellFns
 import app.myapp.schema.StartHelp
 import app.myapp.schema.StartInstruction
-import app.myapp.schema.TextPhrase
-import app.myapp.schema.TextPhrase_StartFailed
-import app.myapp.schema.TextPhrase_StartFailedBug
-import app.myapp.schema.TextPhrase_StartFailedNewerVersion
-import app.myapp.schema.TextPhrase_StartFailedNoAccess
-import app.myapp.schema.TextPhrase_StartFailedOther
-import app.myapp.schema.TextPhrase_StartFailedStorageFull
-import app.myapp.schema.TextPhrase_StartFailedUnreadable
 import ch.smithery.amboss.shell.ShellFailure
 
 /**
@@ -36,7 +36,7 @@ data class StartFailure(
     val help: StartHelp?,
 ) {
     /** The line under the instruction – the only line where the rule could not be asked –: the core's text of the error. */
-    val errorLine: TextPhrase get() = TextPhrase_StartFailed(message)
+    val errorLine: CorePhrase get() = CorePhrase_StartFailed(message)
 
     companion object {
         /**
@@ -65,14 +65,14 @@ data class StartFailure(
 }
 
 /** The phrase the screen words it with: the catalog's `start-failed-<instruction>`. */
-val StartInstruction.phrase: TextPhrase
+val StartInstruction.phrase: CorePhrase
     get() = when (this) {
-        StartInstruction.StorageFull -> TextPhrase_StartFailedStorageFull
-        StartInstruction.NoAccess -> TextPhrase_StartFailedNoAccess
-        StartInstruction.Unreadable -> TextPhrase_StartFailedUnreadable
-        StartInstruction.NewerVersion -> TextPhrase_StartFailedNewerVersion
-        StartInstruction.Bug -> TextPhrase_StartFailedBug
-        StartInstruction.Other -> TextPhrase_StartFailedOther
+        StartInstruction.StorageFull -> CorePhrase_StartFailedStorageFull
+        StartInstruction.NoAccess -> CorePhrase_StartFailedNoAccess
+        StartInstruction.Unreadable -> CorePhrase_StartFailedUnreadable
+        StartInstruction.NewerVersion -> CorePhrase_StartFailedNewerVersion
+        StartInstruction.Bug -> CorePhrase_StartFailedBug
+        StartInstruction.Other -> CorePhrase_StartFailedOther
     }
 
 /**

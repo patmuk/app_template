@@ -29,5 +29,5 @@ app_wiring = { path = "../../app_wiring", features = ["test_support"] }
 # the core crate's source as `generate_core_api` reads it.
 amboss_codegen.workspace = true
 # The translation files read: the phrases' part of the schema, and the
-# layer's `TextPhrase` worded by the app's tables.
+# layer's `CorePhrase` worded by the app's tables.
 amboss_i18n_catalog.workspace = true

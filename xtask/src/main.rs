@@ -2,7 +2,8 @@
 //!
 //! - `i18n <flag> <dir>`: the translations (`app_wiring/i18n/locales`) as
 //!   the platform's own files, and the code that words the schema's
-//!   `TextPhrase` with them, beside the shell's typed layer.
+//!   `CorePhrase` with them and holds the shells' texts (`ShellPhrase`),
+//!   beside the shell's typed layer.
 //! - `schema <flag> <dir>`: what crosses to the shells, which all speak
 //!   bytes – the app's FlatBuffers schema, the phrases' part merged in, as
 //!   `target/schema/app.fbs`, and the shell's typed layer.
@@ -12,6 +13,8 @@
 //!   migrations build. Additive drift is drafted as the next numbered
 //!   migration (`CREATE TABLE`, `ALTER TABLE ADD COLUMN`, `CREATE INDEX`);
 //!   anything else is refused with what to hand-write.
+//! - `render-icon [previewDir]`: the app icon, its web exports and the
+//!   launch screens' assets, from the design sources in `assets/icon/`.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -58,7 +61,8 @@ fn usage() -> String {
     let commands: String = i18n.chain(schema).collect();
     format!(
         "usage: cargo xtask <command>\ncommands:\n{commands}  \
-         draft-migration: draft an additive migration from the schema's drift"
+         draft-migration: draft an additive migration from the schema's drift\n  \
+         render-icon [previewDir]: write the app icon, its web exports and the launch screens' assets"
     )
 }
 
@@ -68,6 +72,7 @@ fn main() -> ExitCode {
         Some("i18n") => i18n(&args[1..]),
         Some("schema") => schema(&args[1..]),
         Some("draft-migration") => draft_migration(),
+        Some("render-icon") => render_icon(&args[1..]),
         Some(other) => Err(format!("unknown command `{other}`\n{}", usage())),
         None => Err(usage()),
     };
@@ -85,6 +90,25 @@ fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .map_or_else(|| PathBuf::from("."), Path::to_path_buf)
+}
+
+/// The app icon and the launch screens: `xtask/icon/make_icon.swift` writes
+/// them from `assets/icon/` (README → the app icon and the launch screens).
+/// Swift because it reads the SVGs with Apple's frameworks and calls Icon
+/// Composer's `ictool`; the script's arguments pass through (`[previewDir]`).
+fn render_icon(args: &[String]) -> Result<(), String> {
+    let script = workspace_root().join("xtask/icon/make_icon.swift");
+    let status = std::process::Command::new("swift")
+        .arg(&script)
+        .args(args)
+        .current_dir(workspace_root())
+        .status()
+        .map_err(|error| format!("cannot run `swift {}`: {error}", script.display()))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(format!("`swift {}` failed: {status}", script.display()))
+    }
 }
 
 fn i18n(args: &[String]) -> Result<(), String> {

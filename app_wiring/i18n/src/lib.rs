@@ -1,8 +1,11 @@
-//! The app's texts in every language it speaks (`locales/<tag>.ftl`,
-//! English the source): the generated `Phrase` – a variant per text, its
-//! arguments typed –, `Language` and `text` to word a phrase in Rust, and
-//! the phrase of every value the domain tells. The shells word a `Phrase`
-//! from their platform's own files, which `cargo xtask i18n` writes.
+//! The app's texts in every language it speaks, English the source, two
+//! files per language: `locales/<tag>.core.ftl` – the phrases, what the
+//! core tells and Rust names – and `locales/<tag>.shell.ftl` – the texts a
+//! screen names itself. Here: the generated `Phrase` – a variant per
+//! phrase, its arguments typed –, `Language` and `text` to word a phrase
+//! in Rust, and the phrase of every value the domain tells. The shells word
+//! a phrase and name their own texts from their platform's files, which
+//! `cargo xtask i18n` writes.
 
 #![cfg_attr(
     not(test),

@@ -11,7 +11,7 @@ use app_wiring::runtime::{OpenFailed, failed_open_answer};
 
 use crate::layer::shell_fns::{CallError, ShellFns};
 use crate::layer::{
-    AppConstants, OpenAnswer, OpenFailure, OpenOutcome, StartHelp, StartInstruction, TextPhrase,
+    AppConstants, CorePhrase, OpenAnswer, OpenFailure, OpenOutcome, StartHelp, StartInstruction,
 };
 use crate::{CoreError, shell_call};
 
@@ -96,8 +96,8 @@ impl StartFailed {
 
     /// The line under it: the core's text of the error, in the catalog's
     /// `start-failed`.
-    pub fn error_line(&self) -> TextPhrase {
-        TextPhrase::StartFailed {
+    pub fn error_line(&self) -> CorePhrase {
+        CorePhrase::StartFailed {
             reason: self.message.clone(),
         }
     }
@@ -105,21 +105,21 @@ impl StartFailed {
 
 /// The phrase the screen words `instruction` with: the catalog's
 /// `start-failed-<instruction>`.
-pub fn instruction_phrase(instruction: StartInstruction) -> TextPhrase {
+pub fn instruction_phrase(instruction: StartInstruction) -> CorePhrase {
     match instruction {
-        StartInstruction::StorageFull => TextPhrase::StartFailedStorageFull,
-        StartInstruction::NoAccess => TextPhrase::StartFailedNoAccess,
-        StartInstruction::Unreadable => TextPhrase::StartFailedUnreadable,
-        StartInstruction::NewerVersion => TextPhrase::StartFailedNewerVersion,
-        StartInstruction::Bug => TextPhrase::StartFailedBug,
-        StartInstruction::Other => TextPhrase::StartFailedOther,
+        StartInstruction::StorageFull => CorePhrase::StartFailedStorageFull,
+        StartInstruction::NoAccess => CorePhrase::StartFailedNoAccess,
+        StartInstruction::Unreadable => CorePhrase::StartFailedUnreadable,
+        StartInstruction::NewerVersion => CorePhrase::StartFailedNewerVersion,
+        StartInstruction::Bug => CorePhrase::StartFailedBug,
+        StartInstruction::Other => CorePhrase::StartFailedOther,
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::{StartFailed, instruction_phrase};
-    use crate::layer::{OpenFailure, StartAction, StartHelp, StartInstruction, TextPhrase};
+    use crate::layer::{CorePhrase, OpenFailure, StartAction, StartHelp, StartInstruction};
 
     fn failed(reason: OpenFailure, may_open_again: bool) -> StartFailed {
         StartFailed {
@@ -165,7 +165,7 @@ mod tests {
             );
             assert_eq!(
                 failure.error_line(),
-                TextPhrase::StartFailed {
+                CorePhrase::StartFailed {
                     reason: failure.message.clone()
                 }
             );

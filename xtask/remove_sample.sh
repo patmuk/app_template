@@ -54,7 +54,7 @@ struct RootScreen: View {
     static let views: [OpenView] = []
 
     var body: some View {
-        Text(TextPhrase.appTitle.text)
+        Text(ShellPhrase.appTitle.text)
             .font(Theme.Text.body)
     }
 }
@@ -71,7 +71,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import ${package%.ui}.core.CoreClient
 import ${package%.ui}.schema.OpenView
-import ${package%.ui}.schema.TextPhrase_AppTitle
+import ${package%.ui}.schema.ShellPhrase_AppTitle
 import ${package%.ui}.schema.text
 
 /** The views the first screen shows first, named at the open: they come with its answer, so the screen shows without waiting for a pull. */
@@ -81,7 +81,7 @@ val rootScreenViews: List<OpenView> = emptyList()
 @Composable
 @Suppress("UNUSED_PARAMETER")
 fun RootScreen(client: CoreClient) {
-    Text(TextPhrase_AppTitle.text(LocalContext.current), style = Texts.body)
+    Text(ShellPhrase_AppTitle.text(LocalContext.current), style = Texts.body)
 }
 KOTLIN
 # <<< shell:kotlin

@@ -74,8 +74,9 @@ shells/
   shell_cli/              a REPL on the real core, a store in memory
   rust_shell_client/      the CLI's and the tests' hold on the core
 tests/shell_integration_tests/   scenarios against the real core
-xtask/                    i18n, schema, draft-migration, init.sh,
-                          remove_sample.sh, remove_shell.sh
+xtask/                    i18n, schema, draft-migration, render-icon,
+                          init.sh, remove_sample.sh, remove_shell.sh
+assets/icon/              the app icon's and the launch screens' sources
 nix/                      each platform's toolchain, a file each
 plan/, todo.md            todos, decisions, finished work
 LLM/, AGENTS.md           the rules for LLM agents
@@ -137,7 +138,8 @@ One list of todos: add one, mark it done or open again, rename it,
 delete it, clear the done ones; each shows when it was added, the list
 how many are open. It shows the whole way through an Amboss app once: a
 model with a validating constructor and typed refusals, ordered
-commands, a view, its migration, the texts in English and German, the
+commands, a view, its migration, the texts in English and German (per
+language the core's phrases and the shells' own texts, a file each), the
 bridge, a screen per shell, and the tests at each seam.
 
 Its files carry `todo` in their names. `just remove-sample` removes
@@ -161,8 +163,71 @@ layer and texts; its build hook builds the bridge), `just flutter-test`,
 `just init`, `just remove-sample`, `just remove-shell`, `just test-init` (the template's own
 test). `cargo xtask draft-migration` drafts a model's migration.
 
+<!-- >>> shell:swift_ui,kotlin -->
+The native apps' version is `[workspace.package] version` in `Cargo.toml`,
+written there alone.
+<!-- >>> shell:swift_ui -->
+`just xcframework`, and every recipe that builds the iOS or Mac app, writes
+it for Xcode into `target/bridge/apple/Version.xcconfig` (build output),
+which `shells/MinimumOS.xcconfig` includes; the Xcode project sets no
+`MARKETING_VERSION` of its own.
+<!-- <<< shell:swift_ui -->
+Gradle reads it from `Cargo.toml` (`versionName`). <!-- shell:kotlin -->
+<!-- <<< shell:swift_ui,kotlin -->
+
 To update the pinned nixpkgs: change the revision in `flake.nix` and run
 `nix flake update`; android-nixpkgs follows it.
+
+## The app icon and the launch screens
+
+The template's icon and launch screens are a placeholder: a ring and a
+dot, grey on grey. An app replaces the design sources in `assets/icon/`
+and reruns the tool:
+
+- `app_icon.svg` – the icon. Its transformed `<g>` is the mark (the
+  background rect is not read); each `<g id="…">` in it is one layer of
+  the icon, the later ones in front, every shape in the mark's colour
+  `#AEAEB2` (stroked circles, lines and paths, or filled paths; absolute
+  `M L Q T A Z`). The backgrounds and the mark's colours per appearance
+  are the script's (`MARK: - Colours`).
+- `splash.svg` – the launch screens, 240 × 320 points: the first `<rect>`
+  is the background, the `<g>` the mark (keep it alike with
+  `app_icon.svg`), `<text>`s – none in the template – a tagline, outlined
+  by the tool (a launch screen cannot read the app's texts).
+- `mark.svg` – the in-app mark's design source.
+
+Then, from the repository's root (needs Xcode 26+):
+
+```sh
+cargo xtask render-icon [previewDir]
+```
+
+It runs `xtask/icon/make_icon.swift`, which writes – all generated, change
+the SVGs or the script, never the output:
+
+- `assets/icon/for_web/AppIcon-light.svg`, `AppIcon-dark.svg`: flat,
+  one file per appearance, plain strokes, clipped to the iOS icon shape,
+  for the web projects;
+<!-- >>> shell:swift_ui -->
+- `shells/shell_swift_ui/MyApp/AppIcon.icon`, the Icon Composer document
+  (each layer one SVG per appearance, strokes as filled outlines – Apple's
+  renderers fill re-coloured strokes), and with `previewDir` every
+  rendition of it there; in `MyApp/Assets.xcassets` the colour
+  `LaunchBackground` and the image `LaunchMark`, which
+  `Support/Info.plist`'s `UILaunchScreen` names;
+<!-- <<< shell:swift_ui -->
+<!-- >>> shell:kotlin -->
+- in `shells/shell_kotlin/app/src/main/res/`: `values/splash_colors.xml`
+  and `drawable/splash_mark.xml` (the mark inside the 192 dp circle the
+  system's splash keeps), and with a tagline `drawable/splash_tagline.xml`
+  – Android 12 and later show it from a `values-v31/themes.xml` that
+  names it as `android:windowSplashScreenBrandingImage` (see
+  `values/themes.xml`, the theme `Theme.App.Starting` on the launcher
+  activity, `installSplashScreen()` in `MainActivity`);
+<!-- <<< shell:kotlin -->
+
+Opening the icon document in Icon Composer to try a change is fine; carry
+the change back into the SVG or the script.
 
 ## Rules for LLM agents
 

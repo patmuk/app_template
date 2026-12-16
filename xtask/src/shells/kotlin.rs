@@ -9,7 +9,7 @@ use super::Shell;
 /// The package of the schema's Kotlin typed layer (`schema --kotlin`).
 const LAYER_PACKAGE: &str = "app.myapp.schema";
 const PACKAGES: TypedAndroidPackages = TypedAndroidPackages {
-    // The schema's Kotlin typed layer, where the phrases' `TextPhrase` is.
+    // The schema's Kotlin typed layer, where the phrases' `CorePhrase` is.
     layer: LAYER_PACKAGE,
     // The app's `R` (`namespace` in the app's `build.gradle.kts`).
     resources: "app.myapp",
@@ -18,7 +18,7 @@ const PACKAGES: TypedAndroidPackages = TypedAndroidPackages {
 /// The Compose shell's part.
 pub const SHELL: Shell = Shell {
     i18n_flag: "--android",
-    i18n_help: "Android's resources and PhraseText.kt",
+    i18n_help: "Android's resources, PhraseText.kt and ShellPhrase.kt",
     schema_flag: "--kotlin",
     schema_help: "the Kotlin typed layer, its package's folders under <dir>",
     write_texts: |catalog, source, folder| write_android_typed(catalog, source, folder, &PACKAGES),

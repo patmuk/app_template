@@ -10,7 +10,7 @@ use app_wiring::runtime::PERSISTENCE_PACE;
 use app_wiring::api::runtime_api::call_shell_fn;
 use rust_shell_client::layer::shell_fns::ShellFns;
 use rust_shell_client::layer::{
-    ProcessingError, TextPhrase, TitleRefusal, TodoId, TodoList, TodoModelProcessingError,
+    CorePhrase, ProcessingError, TitleRefusal, TodoId, TodoList, TodoModelProcessingError,
     TodoState, TodoTitle, ViewKind, todo_model_event,
 };
 use rust_shell_client::{CoreError, shell_call};
@@ -77,11 +77,11 @@ fn a_refused_title_adds_nothing() {
     let app = TestApp::started().unwrap();
     app.take_stale();
     for (title, reason, phrase) in [
-        ("   ", "the title is empty", TextPhrase::TitleEmpty),
+        ("   ", "the title is empty", CorePhrase::TitleEmpty),
         (
             &"x".repeat(201)[..],
             "the title has more than 200 characters",
-            TextPhrase::TitleTooLong { max: 200 },
+            CorePhrase::TitleTooLong { max: 200 },
         ),
     ] {
         assert_eq!(
@@ -259,7 +259,7 @@ fn a_refused_rename_keeps_the_title() {
         )),
         Err(CoreError::Refused {
             error: refused_title("rename", "the title is empty"),
-            phrase: TextPhrase::TitleEmpty,
+            phrase: CorePhrase::TitleEmpty,
         })
     );
     assert_eq!(list(&app).todos[0].title, "a");

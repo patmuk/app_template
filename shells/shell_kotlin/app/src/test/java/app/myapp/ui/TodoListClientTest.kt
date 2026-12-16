@@ -2,11 +2,11 @@ package app.myapp.ui
 
 import app.myapp.core.FakeTransport
 import app.myapp.core.client
+import app.myapp.schema.CorePhrase
+import app.myapp.schema.CorePhrase_TitleEmpty
 import app.myapp.schema.PhraseMessage
 import app.myapp.schema.ShellFnArgs_TitleRefusal
 import app.myapp.schema.ShellFns
-import app.myapp.schema.TextPhrase
-import app.myapp.schema.TextPhrase_TitleEmpty
 import app.myapp.schema.TodoId
 import app.myapp.schema.TodoModelEvent
 import app.myapp.schema.TodoRow
@@ -45,14 +45,14 @@ class TodoListClientTest {
     fun aRefusedAddShowsItsPhrase() = runTest {
         val core = FakeTransport().apply {
             setView(LIST, todoListBytes(emptyList()))
-            refusal = phraseBytes(TextPhrase_TitleEmpty)
+            refusal = phraseBytes(CorePhrase_TitleEmpty)
         }
         val todos = TodoListState(client(core))
 
         val added = todos.add(" ")
 
         assertEquals(false, added)
-        assertEquals(TextPhrase_TitleEmpty, todos.refusal.value)
+        assertEquals(CorePhrase_TitleEmpty, todos.refusal.value)
         assertEquals(
             listOf(TodoModelEvent.add(TodoTitle(" ")).toList()),
             core.emitted.map { it.toList() },
@@ -165,7 +165,7 @@ private fun todoListBytes(rows: List<TodoRow>): ByteArray {
  * The `PhraseMessage` of [phrase], a phrase without values: the union's
  * member whose tag reads as it, an empty table.
  */
-private fun phraseBytes(phrase: TextPhrase): ByteArray =
+private fun phraseBytes(phrase: CorePhrase): ByteArray =
     (1..255).asSequence().map { tag ->
         val b = FlatBufferBuilder(64).forceDefaults(true)
         b.startTable(0)

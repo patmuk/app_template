@@ -15,7 +15,7 @@ resolver = "3"
 
 [workspace.package]
 authors = ["MyApp authors"]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 
@@ -27,30 +27,31 @@ app_id = "app.myapp"
 
 [workspace.dependencies]
 # The generator, the traits it implements, the runtime and the
-# capabilities of the Amboss repository: by `git` from GitHub, at the commit
-# Cargo.lock names (`cargo update -p amboss_core` takes a newer one), or by
-# `path` from a checkout, to build against an Amboss change at once. The
-# lines not in use are commented out.
-amboss = { package = "amboss_generator", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-amboss_core = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-amboss_runtime = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-amboss_capabilities = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-amboss_i18n = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-amboss_i18n_catalog = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-# The shells' byte transport: the C ABI Swift and Dart call, the JNI entries
-# Kotlin calls (app_wiring/myapp_shell_bridge).
-amboss_shell_ffi = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
-# The app's codegen step (`cargo xtask schema`): what crosses to the shells,
-# read from the core crate as `generate_core_api` reads it.
-amboss_codegen = { package = "generate_core_api_macro", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+# capabilities of the Amboss repository: by `path` from a
+# checkout, to build against an Amboss change at once, or by `git` from
+# GitHub, at the commit Cargo.lock names (`cargo update -p amboss_core`
+# takes a newer one). The `git` lines are in use; the lines not in use are
+# commented out.
 # amboss = { package = "amboss_generator", path = "../amboss/generator" }
 # amboss_core = { path = "../amboss/core" }
 # amboss_runtime = { path = "../amboss/runtime" }
 # amboss_capabilities = { path = "../amboss/capabilities" }
 # amboss_i18n = { path = "../amboss/i18n" }
 # amboss_i18n_catalog = { path = "../amboss/i18n/catalog" }
+# The shells' byte transport: the C ABI Swift and Dart call, the JNI entries
+# Kotlin calls (app_wiring/myapp_shell_bridge).
 # amboss_shell_ffi = { path = "../amboss/runtime/shell_ffi" }
+# The app's codegen step (`cargo xtask schema`): what crosses to the shells,
+# read from the core crate as `generate_core_api` reads it.
 # amboss_codegen = { package = "generate_core_api_macro", path = "../amboss/generator/generate_core_api_macro" }
+amboss = { package = "amboss_generator", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_core = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_runtime = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_capabilities = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_i18n = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_i18n_catalog = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_shell_ffi = { git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
+amboss_codegen = { package = "generate_core_api_macro", git = "https://github.com/dr-mukherjees-smithery/amboss", version = "1.0.0" }
 thiserror = "^2.0.18"
 log = "^0.4.29"
 simple_logger = "^5.1.0"

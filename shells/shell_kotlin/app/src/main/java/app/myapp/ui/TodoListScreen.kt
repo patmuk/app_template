@@ -44,18 +44,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextDecoration
 import app.myapp.core.CoreClient
 import app.myapp.core.CoreError
+import app.myapp.schema.CorePhrase
+import app.myapp.schema.CorePhrase_NoTodos
+import app.myapp.schema.CorePhrase_OpenTodos
 import app.myapp.schema.ShellFns
-import app.myapp.schema.TextPhrase
-import app.myapp.schema.TextPhrase_Add
-import app.myapp.schema.TextPhrase_AppTitle
-import app.myapp.schema.TextPhrase_Cancel
-import app.myapp.schema.TextPhrase_ClearDone
-import app.myapp.schema.TextPhrase_Delete
-import app.myapp.schema.TextPhrase_NewTodo
-import app.myapp.schema.TextPhrase_NoTodos
-import app.myapp.schema.TextPhrase_OpenTodos
-import app.myapp.schema.TextPhrase_Rename
-import app.myapp.schema.TextPhrase_Save
+import app.myapp.schema.ShellPhrase_Add
+import app.myapp.schema.ShellPhrase_AppTitle
+import app.myapp.schema.ShellPhrase_Cancel
+import app.myapp.schema.ShellPhrase_ClearDone
+import app.myapp.schema.ShellPhrase_Delete
+import app.myapp.schema.ShellPhrase_NewTodo
+import app.myapp.schema.ShellPhrase_Rename
+import app.myapp.schema.ShellPhrase_Save
 import app.myapp.schema.TodoList
 import app.myapp.schema.TodoModelEvent
 import app.myapp.schema.TodoRow
@@ -94,12 +94,12 @@ fun TodoListScreen(client: CoreClient) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(TextPhrase_AppTitle.text(context), style = Texts.title) },
+                title = { Text(ShellPhrase_AppTitle.text(context), style = Texts.title) },
                 actions = {
                     TextButton(
                         onClick = { scope.launch { todos.clearDone() } },
                         enabled = list.todos.any { it.state == TodoState.Done },
-                    ) { Text(TextPhrase_ClearDone.text(context)) }
+                    ) { Text(ShellPhrase_ClearDone.text(context)) }
                 },
             )
         },
@@ -109,12 +109,12 @@ fun TodoListScreen(client: CoreClient) {
                     Modifier.fillMaxWidth().imePadding().padding(theme.screen),
                     verticalArrangement = Arrangement.spacedBy(Spacing.detail),
                 ) {
-                    Text(TextPhrase_OpenTodos(list.openCount.toLong()).text(context), style = Texts.caption)
+                    Text(CorePhrase_OpenTodos(list.openCount.toLong()).text(context), style = Texts.caption)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.related)) {
                         OutlinedTextField(
                             value = draft,
                             onValueChange = { draft = it },
-                            placeholder = { Text(TextPhrase_NewTodo.text(context)) },
+                            placeholder = { Text(ShellPhrase_NewTodo.text(context)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
@@ -122,7 +122,7 @@ fun TodoListScreen(client: CoreClient) {
                             onClick = { scope.launch { if (todos.add(draft)) draft = "" } },
                             enabled = !todos.refuses(draft),
                             modifier = Modifier.heightIn(min = Sizes.touch),
-                        ) { Text(TextPhrase_Add.text(context)) }
+                        ) { Text(ShellPhrase_Add.text(context)) }
                     }
                     refusal?.let { Text(it.text(context), style = Texts.caption, color = theme.refusal) }
                 }
@@ -131,7 +131,7 @@ fun TodoListScreen(client: CoreClient) {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (list.todos.isEmpty()) {
-                Text(TextPhrase_NoTodos.text(context), style = Texts.body, modifier = Modifier.align(Alignment.Center))
+                Text(CorePhrase_NoTodos.text(context), style = Texts.body, modifier = Modifier.align(Alignment.Center))
             }
             LazyColumn(Modifier.fillMaxSize()) {
                 items(list.todos, key = { it.id.value.toLong() }) { row ->
@@ -151,7 +151,7 @@ fun TodoListScreen(client: CoreClient) {
         var title by remember(row.id) { mutableStateOf(row.title) }
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text(TextPhrase_Rename.text(context)) },
+            title = { Text(ShellPhrase_Rename.text(context)) },
             text = { OutlinedTextField(value = title, onValueChange = { title = it }, singleLine = true) },
             confirmButton = {
                 TextButton(
@@ -160,9 +160,9 @@ fun TodoListScreen(client: CoreClient) {
                         scope.launch { todos.rename(row, title) }
                     },
                     enabled = !todos.refuses(title),
-                ) { Text(TextPhrase_Save.text(context)) }
+                ) { Text(ShellPhrase_Save.text(context)) }
             },
-            dismissButton = { TextButton(onClick = { renaming = null }) { Text(TextPhrase_Cancel.text(context)) } },
+            dismissButton = { TextButton(onClick = { renaming = null }) { Text(ShellPhrase_Cancel.text(context)) } },
         )
     }
 }
@@ -195,8 +195,8 @@ private fun TodoLine(row: TodoRow, theme: CoreTheme, onToggle: () -> Unit, onRen
             )
             Text(row.created(), style = Texts.caption, color = Colors.secondary)
         }
-        IconButton(onClick = onRename) { Icon(Icons.Outlined.Edit, TextPhrase_Rename.text(context)) }
-        IconButton(onClick = onDelete) { Icon(Icons.Outlined.Delete, TextPhrase_Delete.text(context)) }
+        IconButton(onClick = onRename) { Icon(Icons.Outlined.Edit, ShellPhrase_Rename.text(context)) }
+        IconButton(onClick = onDelete) { Icon(Icons.Outlined.Delete, ShellPhrase_Delete.text(context)) }
     }
 }
 
@@ -232,8 +232,8 @@ class TodoListState(
             false
         }
 
-    private val refusalHeld = MutableStateFlow<TextPhrase?>(null)
-    val refusal: StateFlow<TextPhrase?> = refusalHeld.asStateFlow()
+    private val refusalHeld = MutableStateFlow<CorePhrase?>(null)
+    val refusal: StateFlow<CorePhrase?> = refusalHeld.asStateFlow()
 
     /** @return whether the todo was added. */
     suspend fun add(title: String): Boolean = emit(TodoModelEvent.add(TodoTitle(title)))

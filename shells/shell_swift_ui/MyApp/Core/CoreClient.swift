@@ -164,7 +164,7 @@ final class CoreClient {
 nonisolated enum CoreError: Error, Equatable, CustomStringConvertible {
     /// An event the core refused for a reason the user can answer: the
     /// phrase to show where they acted (`phrase.text`).
-    case refused(TextPhrase)
+    case refused(CorePhrase)
     /// Anything else the core answered a call with: a bug, or the outside
     /// failing (the store) – its error, and the core's text of it, which a
     /// log shows.

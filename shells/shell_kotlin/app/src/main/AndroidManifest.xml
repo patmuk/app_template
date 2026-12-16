@@ -8,10 +8,13 @@
         android:theme="@android:style/Theme.Material.NoActionBar">
         <!-- Rotation and folding are layouts of the same screen: the activity
              keeps running, Compose recomposes. -->
+        <!-- The launch screen's theme (res/values/themes.xml); the
+             activity's installSplashScreen() moves on to the app's. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density|uiMode"
             android:exported="true"
+            android:theme="@style/Theme.App.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

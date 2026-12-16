@@ -10,7 +10,7 @@ use super::Shell;
 /// The SwiftUI shell's part.
 pub const SHELL: Shell = Shell {
     i18n_flag: "--apple",
-    i18n_help: "Apple's string catalog and TextPhrase+Text.swift",
+    i18n_help: "Apple's string catalog, CorePhrase+Text.swift and ShellPhrase.swift",
     schema_flag: "--swift",
     schema_help: "the Swift typed layer <dir>/app.swift",
     write_texts: write_apple_typed,
